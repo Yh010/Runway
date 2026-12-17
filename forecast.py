@@ -15,13 +15,20 @@ def read_csv(name):
         return list(csv.DictReader(file))
 
 
+def parse_date(raw):
+    """Read both the original ISO export and the local day-first CSV."""
+    return datetime.strptime(raw, "%Y-%m-%d" if raw[:4].isdigit() else "%d-%m-%Y").date()
+
+
+def baseline():
+    return forecast(read_csv("cash_balances.csv"), read_csv("cash_flows.csv"))
+
+
 def forecast(balances, flows):
     # Assume expected receipts arrive on time. Keep every supplied row.
     transactions = defaultdict(list)
     for flow in flows:
-        raw = flow["date"]
-        fmt = "%Y-%m-%d" if raw[4] == "-" else "%d-%m-%Y"
-        day = datetime.strptime(raw, fmt).date()
+        day = parse_date(flow["date"])
         week = (day - START).days // 7 + 1
         transactions[flow["subsidiary"], week].append(Decimal(flow["amount"]))
 
@@ -45,7 +52,7 @@ def forecast(balances, flows):
 
 
 if __name__ == "__main__":
-    rows = forecast(read_csv("cash_balances.csv"), read_csv("cash_flows.csv"))
+    rows = baseline()
     for row in rows:
         if row["week"] == 1:
             print("\n{subsidiary} ({currency})    Minimum {buffer:,.2f}".format(**row))

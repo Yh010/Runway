@@ -1,6 +1,7 @@
 import unittest
+from datetime import date, timedelta
 from decimal import Decimal
-from forecast import forecast, read_csv
+from forecast import forecast, parse_date, read_csv
 
 
 class ForecastTests(unittest.TestCase):
@@ -24,3 +25,33 @@ class ForecastTests(unittest.TestCase):
         rows = forecast([dict(subsidiary="Test", currency="USD",
                               opening_balance="400.00", min_buffer="400.00")], [])
         self.assertTrue(all(r["closing"] == 400 and r["shortfall"] == 0 for r in rows))
+
+    def test_all_fridays_against_cumulative_transactions(self):
+        balances = read_csv("cash_balances.csv")
+        flows = read_csv("cash_flows.csv")
+        for row in self.rows:
+            name = row["subsidiary"]
+            friday = date(2027, 1, 8) + timedelta(weeks=row["week"] - 1)
+            opening = next(b["opening_balance"] for b in balances if b["subsidiary"] == name)
+            net = sum(Decimal(f["amount"]) for f in flows
+                      if f["subsidiary"] == name and parse_date(f["date"]) <= friday)
+            self.assertEqual(row["friday"], friday)
+            self.assertEqual(row["closing"], Decimal(opening) + net)
+
+    def test_invalid_cash_flows(self):
+        account = read_csv("cash_balances.csv")[0]
+        flow = dict(subsidiary=account["subsidiary"], currency=account["currency"],
+                    amount="25", date="04-01-2027")
+        for change, message in [({"subsidiary": "Other"}, "Unknown subsidiary"),
+                                ({"currency": "XYZ"}, "Currency mismatch"),
+                                ({"date": "2027-01-09"}, "Weekend"),
+                                ({"date": "31-02-2027"}, "Invalid date"),
+                                ({"date": None}, "Invalid date")]:
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, message):
+                forecast([account], [flow | change])
+        with self.assertRaisesRegex(ValueError, "Duplicate opening"):
+            forecast([account, account], [])
+
+    def test_supported_dates(self):
+        for value in ["2027-01-04", "04-01-2027"]:
+            self.assertEqual(parse_date(value), date(2027, 1, 4))

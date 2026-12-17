@@ -17,7 +17,12 @@ def read_csv(name):
 
 def parse_date(raw):
     """Read both the original ISO export and the local day-first CSV."""
-    return datetime.strptime(raw, "%Y-%m-%d" if raw[:4].isdigit() else "%d-%m-%Y").date()
+    try:
+        value = (raw or "").strip()
+        fmt = "%Y-%m-%d" if value[:4].isdigit() else "%d-%m-%Y"
+        return datetime.strptime(value, fmt).date()
+    except (AttributeError, ValueError) as exc:
+        raise ValueError(f"Invalid date {raw!r}, expected YYYY-MM-DD or DD-MM-YYYY") from exc
 
 
 def baseline():
@@ -25,16 +30,33 @@ def baseline():
 
 
 def forecast(balances, flows):
+    accounts = {}
+    for account in balances:
+        name = account.get("subsidiary")
+        if not name or not name.strip() or not (account.get("currency") or "").strip():
+            raise ValueError("Each opening balance needs a subsidiary and currency")
+        if name in accounts:
+            raise ValueError(f"Duplicate opening balance for {name}")
+        accounts[name] = account
+
     # Assume expected receipts arrive on time. Keep every supplied row.
     transactions = defaultdict(list)
     for flow in flows:
-        day = parse_date(flow["date"])
+        name = flow.get("subsidiary")
+        if name not in accounts:
+            raise ValueError(f"Unknown subsidiary {name!r} in cash flows")
+        if flow.get("currency") != accounts[name]["currency"]:
+            raise ValueError(f"Currency mismatch for {name}, expected {accounts[name]['currency']}")
+        day = parse_date(flow.get("date"))
+        if day.weekday() >= 5:
+            raise ValueError(f"Weekend cash flow for {name} on {day}")
+        # Scenarios may shift receipts beyond the last Friday or adjust opening cash.
         week = (day - START).days // 7 + 1
-        transactions[flow["subsidiary"], week].append(Decimal(flow["amount"]))
+        if 1 <= week <= 13:
+            transactions[name, week].append(Decimal(flow["amount"]))
 
     results = []
-    for account in balances:
-        name = account["subsidiary"]
+    for name, account in accounts.items():
         opening = Decimal(account["opening_balance"])
         buffer = Decimal(account["min_buffer"])
         for week in range(1, 14):

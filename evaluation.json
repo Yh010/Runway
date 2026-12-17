@@ -1,0 +1,792 @@
+{
+  "qwen3:4b": {
+    "summary": {
+      "questions": 17,
+      "accuracy": 0.8235294117647058,
+      "exact_call_rate": 0.8235294117647058,
+      "mean_latency_ms": 4299.39,
+      "api_cost_usd": 0.0,
+      "errors": 0
+    },
+    "results": [
+      {
+        "question": "What is the US closing cash balance in week 1?",
+        "expected": 546531.35,
+        "expected_tool": "balance",
+        "expected_arguments": {
+          "subsidiary": "US",
+          "week": 1
+        },
+        "actual": {
+          "model": "qwen3:4b",
+          "tool": "balance",
+          "arguments": {
+            "subsidiary": "US",
+            "week": 1
+          },
+          "value": 546531.35,
+          "answer": "US week 1 balance before funding is USD 546,531.35.",
+          "latency_ms": 3890.69,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "What is the UK closing cash balance in week 4?",
+        "expected": 59494.49,
+        "expected_tool": "balance",
+        "expected_arguments": {
+          "subsidiary": "UK",
+          "week": 4
+        },
+        "actual": {
+          "model": "qwen3:4b",
+          "tool": "balance",
+          "arguments": {
+            "subsidiary": "UK",
+            "week": 4
+          },
+          "value": 59494.49,
+          "answer": "UK week 4 balance before funding is GBP 59,494.49.",
+          "latency_ms": 4183.18,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "What is the India closing cash balance in week 8?",
+        "expected": 8413711.0,
+        "expected_tool": "balance",
+        "expected_arguments": {
+          "subsidiary": "India",
+          "week": 8
+        },
+        "actual": {
+          "model": "qwen3:4b",
+          "tool": "balance",
+          "arguments": {
+            "subsidiary": "India",
+            "week": 8
+          },
+          "value": 8413711.0,
+          "answer": "India week 8 balance before funding is INR 8,413,711.00.",
+          "latency_ms": 3697.01,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "What is the US closing cash balance in week 13?",
+        "expected": 310572.31,
+        "expected_tool": "balance",
+        "expected_arguments": {
+          "subsidiary": "US",
+          "week": 13
+        },
+        "actual": {
+          "model": "qwen3:4b",
+          "tool": "balance",
+          "arguments": {
+            "subsidiary": "US",
+            "week": 13
+          },
+          "value": 310572.31,
+          "answer": "US week 13 balance before funding is USD 310,572.31.",
+          "latency_ms": 3723.45,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "How much is US short of its buffer in week 2?",
+        "expected": 1738508.38,
+        "expected_tool": "shortfall",
+        "expected_arguments": {
+          "subsidiary": "US",
+          "week": 2
+        },
+        "actual": {
+          "model": "qwen3:4b",
+          "tool": "balance",
+          "arguments": {
+            "subsidiary": "US",
+            "week": 2
+          },
+          "value": -1338508.38,
+          "answer": "US week 2 balance before funding is USD -1,338,508.38.",
+          "latency_ms": 4285.67,
+          "cost_usd": 0.0
+        },
+        "correct": false,
+        "exact_call": false
+      },
+      {
+        "question": "How much is India short of its buffer in week 13?",
+        "expected": 6304510.0,
+        "expected_tool": "shortfall",
+        "expected_arguments": {
+          "subsidiary": "India",
+          "week": 13
+        },
+        "actual": {
+          "model": "qwen3:4b",
+          "tool": "balance",
+          "arguments": {
+            "subsidiary": "India",
+            "week": 13
+          },
+          "value": 5695490.0,
+          "answer": "India week 13 balance before funding is INR 5,695,490.00.",
+          "latency_ms": 4262.32,
+          "cost_usd": 0.0
+        },
+        "correct": false,
+        "exact_call": false
+      },
+      {
+        "question": "How much is UK short of its buffer in week 6?",
+        "expected": 25288.7,
+        "expected_tool": "shortfall",
+        "expected_arguments": {
+          "subsidiary": "UK",
+          "week": 6
+        },
+        "actual": {
+          "model": "qwen3:4b",
+          "tool": "balance",
+          "arguments": {
+            "subsidiary": "UK",
+            "week": 6
+          },
+          "value": 124711.3,
+          "answer": "UK week 6 balance before funding is GBP 124,711.30.",
+          "latency_ms": 3119.7,
+          "cost_usd": 0.0
+        },
+        "correct": false,
+        "exact_call": false
+      },
+      {
+        "question": "When does US first breach its buffer?",
+        "expected": 2,
+        "expected_tool": "first_breach",
+        "expected_arguments": {
+          "subsidiary": "US"
+        },
+        "actual": {
+          "model": "qwen3:4b",
+          "tool": "first_breach",
+          "arguments": {
+            "subsidiary": "US"
+          },
+          "value": 2,
+          "answer": "Halden US first breaches in week 2 (2027-01-15), short by USD 1,738,508.38 before funding.",
+          "latency_ms": 3500.33,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "When does UK first breach its buffer?",
+        "expected": 4,
+        "expected_tool": "first_breach",
+        "expected_arguments": {
+          "subsidiary": "UK"
+        },
+        "actual": {
+          "model": "qwen3:4b",
+          "tool": "first_breach",
+          "arguments": {
+            "subsidiary": "UK"
+          },
+          "value": 4,
+          "answer": "Halden UK first breaches in week 4 (2027-01-29), short by GBP 90,505.51 before funding.",
+          "latency_ms": 3193.93,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "When does India first breach its buffer?",
+        "expected": 4,
+        "expected_tool": "first_breach",
+        "expected_arguments": {
+          "subsidiary": "India"
+        },
+        "actual": {
+          "model": "qwen3:4b",
+          "tool": "first_breach",
+          "arguments": {
+            "subsidiary": "India"
+          },
+          "value": 4,
+          "answer": "Halden India first breaches in week 4 (2027-01-29), short by INR 377,585.00 before funding.",
+          "latency_ms": 3647.82,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "Which subsidiary is closest to breaching in week 6?",
+        "expected": "UK",
+        "expected_tool": "closest",
+        "expected_arguments": {
+          "week": 6
+        },
+        "actual": {
+          "model": "qwen3:4b",
+          "tool": "closest",
+          "arguments": {
+            "week": 6
+          },
+          "value": "UK",
+          "answer": "Halden UK is closest in week 6, 16.86% below its buffer before funding.",
+          "latency_ms": 3130.79,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "Which subsidiary is closest to breaching in week 12?",
+        "expected": "UK",
+        "expected_tool": "closest",
+        "expected_arguments": {
+          "week": 12
+        },
+        "actual": {
+          "model": "qwen3:4b",
+          "tool": "closest",
+          "arguments": {
+            "week": 12
+          },
+          "value": "UK",
+          "answer": "Halden UK is closest in week 12, 7.93% above its buffer before funding.",
+          "latency_ms": 2919.02,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "What if India's payroll moves one week earlier? Give the week 3 closing cash.",
+        "expected": 10342625.0,
+        "expected_tool": "scenario",
+        "expected_arguments": {
+          "subsidiary": "India",
+          "week": 3,
+          "change": "payroll_earlier"
+        },
+        "actual": {
+          "model": "qwen3:4b",
+          "tool": "scenario",
+          "arguments": {
+            "subsidiary": "India",
+            "week": 3,
+            "change": "payroll_earlier"
+          },
+          "value": 10342625.0,
+          "answer": "With payroll one week earlier, India closes week 3 at INR 10,342,625.00 before funding. Changed Friday balances (INR): W3 10,342,625.00, W7 5,350,182.00, W12 3,834,290.00.",
+          "latency_ms": 4527.14,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "What if UK's payroll moves one week earlier? Give the week 7 closing cash.",
+        "expected": 18344.0,
+        "expected_tool": "scenario",
+        "expected_arguments": {
+          "subsidiary": "UK",
+          "week": 7,
+          "change": "payroll_earlier"
+        },
+        "actual": {
+          "model": "qwen3:4b",
+          "tool": "scenario",
+          "arguments": {
+            "subsidiary": "UK",
+            "week": 7,
+            "change": "payroll_earlier"
+          },
+          "value": 18344.0,
+          "answer": "With payroll one week earlier, UK closes week 7 at GBP 18,344.00 before funding. Changed Friday balances (GBP): W3 39,369.74, W7 18,344.00, W12 25,230.29.",
+          "latency_ms": 4580.95,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "What if US's expected receipts arrive two weeks late? Give the week 9 closing cash.",
+        "expected": -104295.07,
+        "expected_tool": "scenario",
+        "expected_arguments": {
+          "subsidiary": "US",
+          "week": 9,
+          "change": "receipts_late"
+        },
+        "actual": {
+          "model": "qwen3:4b",
+          "tool": "scenario",
+          "arguments": {
+            "subsidiary": "US",
+            "week": 9,
+            "change": "receipts_late"
+          },
+          "value": -104295.07,
+          "answer": "With expected receipts two weeks late, US closes week 9 at USD -104,295.07 before funding. Changed Friday balances (USD): W5 374,793.80, W6 180,626.91, W7 -17,816.95, W8 98,233.29, W9 -104,295.07, W10 50,704.02, W11 -157,706.49, W12 -21,422.21, W13 -265,496.17.",
+          "latency_ms": 5252.23,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "What if India's expected receipts arrive two weeks late? Give the week 13 closing cash.",
+        "expected": -5342678.0,
+        "expected_tool": "scenario",
+        "expected_arguments": {
+          "subsidiary": "India",
+          "week": 13,
+          "change": "receipts_late"
+        },
+        "actual": {
+          "model": "qwen3:4b",
+          "tool": "scenario",
+          "arguments": {
+            "subsidiary": "India",
+            "week": 13,
+            "change": "receipts_late"
+          },
+          "value": -5342678.0,
+          "answer": "With expected receipts two weeks late, India closes week 13 at INR -5,342,678.00 before funding. Changed Friday balances (INR): W5 7,411,945.00, W6 4,420,642.00, W7 6,523,547.00, W8 -1,467,744.00, W9 -937,005.00, W10 1,824,176.00, W11 4,418,955.00, W12 5,778,882.00, W13 -5,342,678.00.",
+          "latency_ms": 6747.25,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "What unavoidable shortfall remains after funding?",
+        "expected": 20820.38,
+        "expected_tool": "plan_shortfall",
+        "expected_arguments": {},
+        "actual": {
+          "model": "qwen3:4b",
+          "tool": "plan_shortfall",
+          "arguments": {},
+          "value": 20820.38,
+          "answer": "Total remaining weekly shortfalls over 13 weeks is USD 20,820.38.",
+          "latency_ms": 8428.08,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      }
+    ]
+  },
+  "qwen2.5-coder:3b": {
+    "summary": {
+      "questions": 17,
+      "accuracy": 1,
+      "exact_call_rate": 1,
+      "mean_latency_ms": 2965.36,
+      "api_cost_usd": 0.0,
+      "errors": 0
+    },
+    "results": [
+      {
+        "question": "What is the US closing cash balance in week 1?",
+        "expected": 546531.35,
+        "expected_tool": "balance",
+        "expected_arguments": {
+          "subsidiary": "US",
+          "week": 1
+        },
+        "actual": {
+          "model": "qwen2.5-coder:3b",
+          "tool": "balance",
+          "arguments": {
+            "subsidiary": "US",
+            "week": 1
+          },
+          "value": 546531.35,
+          "answer": "US week 1 balance before funding is USD 546,531.35.",
+          "latency_ms": 11957.56,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "What is the UK closing cash balance in week 4?",
+        "expected": 59494.49,
+        "expected_tool": "balance",
+        "expected_arguments": {
+          "subsidiary": "UK",
+          "week": 4
+        },
+        "actual": {
+          "model": "qwen2.5-coder:3b",
+          "tool": "balance",
+          "arguments": {
+            "subsidiary": "UK",
+            "week": 4
+          },
+          "value": 59494.49,
+          "answer": "UK week 4 balance before funding is GBP 59,494.49.",
+          "latency_ms": 2020.7,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "What is the India closing cash balance in week 8?",
+        "expected": 8413711.0,
+        "expected_tool": "balance",
+        "expected_arguments": {
+          "subsidiary": "India",
+          "week": 8
+        },
+        "actual": {
+          "model": "qwen2.5-coder:3b",
+          "tool": "balance",
+          "arguments": {
+            "subsidiary": "India",
+            "week": 8
+          },
+          "value": 8413711.0,
+          "answer": "India week 8 balance before funding is INR 8,413,711.00.",
+          "latency_ms": 2399.97,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "What is the US closing cash balance in week 13?",
+        "expected": 310572.31,
+        "expected_tool": "balance",
+        "expected_arguments": {
+          "subsidiary": "US",
+          "week": 13
+        },
+        "actual": {
+          "model": "qwen2.5-coder:3b",
+          "tool": "balance",
+          "arguments": {
+            "subsidiary": "US",
+            "week": 13
+          },
+          "value": 310572.31,
+          "answer": "US week 13 balance before funding is USD 310,572.31.",
+          "latency_ms": 2827.74,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "How much is US short of its buffer in week 2?",
+        "expected": 1738508.38,
+        "expected_tool": "shortfall",
+        "expected_arguments": {
+          "subsidiary": "US",
+          "week": 2
+        },
+        "actual": {
+          "model": "qwen2.5-coder:3b",
+          "tool": "shortfall",
+          "arguments": {
+            "subsidiary": "US",
+            "week": 2
+          },
+          "value": 1738508.38,
+          "answer": "US week 2 shortfall before funding is USD 1,738,508.38.",
+          "latency_ms": 2458.13,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "How much is India short of its buffer in week 13?",
+        "expected": 6304510.0,
+        "expected_tool": "shortfall",
+        "expected_arguments": {
+          "subsidiary": "India",
+          "week": 13
+        },
+        "actual": {
+          "model": "qwen2.5-coder:3b",
+          "tool": "shortfall",
+          "arguments": {
+            "subsidiary": "India",
+            "week": 13
+          },
+          "value": 6304510.0,
+          "answer": "India week 13 shortfall before funding is INR 6,304,510.00.",
+          "latency_ms": 2341.61,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "How much is UK short of its buffer in week 6?",
+        "expected": 25288.7,
+        "expected_tool": "shortfall",
+        "expected_arguments": {
+          "subsidiary": "UK",
+          "week": 6
+        },
+        "actual": {
+          "model": "qwen2.5-coder:3b",
+          "tool": "shortfall",
+          "arguments": {
+            "subsidiary": "UK",
+            "week": 6
+          },
+          "value": 25288.7,
+          "answer": "UK week 6 shortfall before funding is GBP 25,288.70.",
+          "latency_ms": 2780.83,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "When does US first breach its buffer?",
+        "expected": 2,
+        "expected_tool": "first_breach",
+        "expected_arguments": {
+          "subsidiary": "US"
+        },
+        "actual": {
+          "model": "qwen2.5-coder:3b",
+          "tool": "first_breach",
+          "arguments": {
+            "subsidiary": "US"
+          },
+          "value": 2,
+          "answer": "Halden US first breaches in week 2 (2027-01-15), short by USD 1,738,508.38 before funding.",
+          "latency_ms": 2055.63,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "When does UK first breach its buffer?",
+        "expected": 4,
+        "expected_tool": "first_breach",
+        "expected_arguments": {
+          "subsidiary": "UK"
+        },
+        "actual": {
+          "model": "qwen2.5-coder:3b",
+          "tool": "first_breach",
+          "arguments": {
+            "subsidiary": "UK"
+          },
+          "value": 4,
+          "answer": "Halden UK first breaches in week 4 (2027-01-29), short by GBP 90,505.51 before funding.",
+          "latency_ms": 1746.59,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "When does India first breach its buffer?",
+        "expected": 4,
+        "expected_tool": "first_breach",
+        "expected_arguments": {
+          "subsidiary": "India"
+        },
+        "actual": {
+          "model": "qwen2.5-coder:3b",
+          "tool": "first_breach",
+          "arguments": {
+            "subsidiary": "India"
+          },
+          "value": 4,
+          "answer": "Halden India first breaches in week 4 (2027-01-29), short by INR 377,585.00 before funding.",
+          "latency_ms": 1679.28,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "Which subsidiary is closest to breaching in week 6?",
+        "expected": "UK",
+        "expected_tool": "closest",
+        "expected_arguments": {
+          "week": 6
+        },
+        "actual": {
+          "model": "qwen2.5-coder:3b",
+          "tool": "closest",
+          "arguments": {
+            "week": 6
+          },
+          "value": "UK",
+          "answer": "Halden UK is closest in week 6, 16.86% below its buffer before funding.",
+          "latency_ms": 2261.08,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "Which subsidiary is closest to breaching in week 12?",
+        "expected": "UK",
+        "expected_tool": "closest",
+        "expected_arguments": {
+          "week": 12
+        },
+        "actual": {
+          "model": "qwen2.5-coder:3b",
+          "tool": "closest",
+          "arguments": {
+            "week": 12
+          },
+          "value": "UK",
+          "answer": "Halden UK is closest in week 12, 7.93% above its buffer before funding.",
+          "latency_ms": 1938.31,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "What if India's payroll moves one week earlier? Give the week 3 closing cash.",
+        "expected": 10342625.0,
+        "expected_tool": "scenario",
+        "expected_arguments": {
+          "subsidiary": "India",
+          "week": 3,
+          "change": "payroll_earlier"
+        },
+        "actual": {
+          "model": "qwen2.5-coder:3b",
+          "tool": "scenario",
+          "arguments": {
+            "subsidiary": "India",
+            "week": 3,
+            "change": "payroll_earlier"
+          },
+          "value": 10342625.0,
+          "answer": "With payroll one week earlier, India closes week 3 at INR 10,342,625.00 before funding. Changed Friday balances (INR): W3 10,342,625.00, W7 5,350,182.00, W12 3,834,290.00.",
+          "latency_ms": 4304.79,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "What if UK's payroll moves one week earlier? Give the week 7 closing cash.",
+        "expected": 18344.0,
+        "expected_tool": "scenario",
+        "expected_arguments": {
+          "subsidiary": "UK",
+          "week": 7,
+          "change": "payroll_earlier"
+        },
+        "actual": {
+          "model": "qwen2.5-coder:3b",
+          "tool": "scenario",
+          "arguments": {
+            "subsidiary": "UK",
+            "week": 7,
+            "change": "payroll_earlier"
+          },
+          "value": 18344.0,
+          "answer": "With payroll one week earlier, UK closes week 7 at GBP 18,344.00 before funding. Changed Friday balances (GBP): W3 39,369.74, W7 18,344.00, W12 25,230.29.",
+          "latency_ms": 3170.87,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "What if US's expected receipts arrive two weeks late? Give the week 9 closing cash.",
+        "expected": -104295.07,
+        "expected_tool": "scenario",
+        "expected_arguments": {
+          "subsidiary": "US",
+          "week": 9,
+          "change": "receipts_late"
+        },
+        "actual": {
+          "model": "qwen2.5-coder:3b",
+          "tool": "scenario",
+          "arguments": {
+            "subsidiary": "US",
+            "week": 9,
+            "change": "receipts_late"
+          },
+          "value": -104295.07,
+          "answer": "With expected receipts two weeks late, US closes week 9 at USD -104,295.07 before funding. Changed Friday balances (USD): W5 374,793.80, W6 180,626.91, W7 -17,816.95, W8 98,233.29, W9 -104,295.07, W10 50,704.02, W11 -157,706.49, W12 -21,422.21, W13 -265,496.17.",
+          "latency_ms": 2730.74,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "What if India's expected receipts arrive two weeks late? Give the week 13 closing cash.",
+        "expected": -5342678.0,
+        "expected_tool": "scenario",
+        "expected_arguments": {
+          "subsidiary": "India",
+          "week": 13,
+          "change": "receipts_late"
+        },
+        "actual": {
+          "model": "qwen2.5-coder:3b",
+          "tool": "scenario",
+          "arguments": {
+            "subsidiary": "India",
+            "week": 13,
+            "change": "receipts_late"
+          },
+          "value": -5342678.0,
+          "answer": "With expected receipts two weeks late, India closes week 13 at INR -5,342,678.00 before funding. Changed Friday balances (INR): W5 7,411,945.00, W6 4,420,642.00, W7 6,523,547.00, W8 -1,467,744.00, W9 -937,005.00, W10 1,824,176.00, W11 4,418,955.00, W12 5,778,882.00, W13 -5,342,678.00.",
+          "latency_ms": 2567.23,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      },
+      {
+        "question": "What unavoidable shortfall remains after funding?",
+        "expected": 20820.38,
+        "expected_tool": "plan_shortfall",
+        "expected_arguments": {},
+        "actual": {
+          "model": "qwen2.5-coder:3b",
+          "tool": "plan_shortfall",
+          "arguments": {},
+          "value": 20820.38,
+          "answer": "Total remaining weekly shortfalls over 13 weeks is USD 20,820.38.",
+          "latency_ms": 1169.98,
+          "cost_usd": 0.0
+        },
+        "correct": true,
+        "exact_call": true
+      }
+    ]
+  }
+}

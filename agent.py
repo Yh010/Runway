@@ -92,7 +92,7 @@ def offline_route(question):
     return {"tool": "unsupported"}
 
 
-def run_tool(tool, args):
+def run_tool(tool, args, funding=None):
     if tool not in TOOLS or tool == "unsupported":
         raise ValueError("Ask about weekly cash, a breach, a funding cost or a supported scenario.")
     if set(args) != set(TOOLS[tool]) and not (tool == "first_breach" and set(args) == {"subsidiary"}):
@@ -108,7 +108,7 @@ def run_tool(tool, args):
     rows = forecast(balances, flows)
     if tool in ("plan_cost", "plan_shortfall"):
         from planner import plan
-        result = plan(rows)
+        result = funding if funding is not None else plan(rows)
         field = "cost_usd" if tool == "plan_cost" else "shortfall_usd"
         label = "Funding cost" if tool == "plan_cost" else "Total remaining weekly shortfalls"
         value = round(float(result[field]), 2)
@@ -160,7 +160,7 @@ def run_tool(tool, args):
     return value, f"{country} week {week} {tool} before funding is {row['currency']} {value:,.2f}."
 
 
-def ask(question, model="offline"):
+def ask(question, model="offline", *, funding=None):
     start = time.perf_counter()
     if not isinstance(question, str) or not 0 < len(question.strip()) <= 1000:
         raise ValueError("Enter a question of up to 1,000 characters.")
@@ -169,6 +169,6 @@ def ask(question, model="offline"):
     if model != "offline" and tool in TOOLS:
         allowed = ("subsidiary",) if tool == "first_breach" else TOOLS[tool]
         args = {key: args[key] for key in allowed if key in args}
-    value, answer = run_tool(tool, args)
+    value, answer = run_tool(tool, args, funding)
     return dict(model=model, tool=tool, arguments=args, value=value, answer=answer,
                 latency_ms=round((time.perf_counter() - start) * 1000, 2), cost_usd=0.0)

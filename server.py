@@ -61,7 +61,7 @@ class Handler(SimpleHTTPRequestHandler):
 
         from agent import ask
         try:
-            result = ask(question, model=self.server.model)
+            result = ask(question, model=self.server.model, funding=self.server.snapshot["plan"])
         except ValueError as exc:
             return self.reply({"error": str(exc)}, 422)
         except (OSError, RuntimeError):

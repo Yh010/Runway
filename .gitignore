@@ -6,3 +6,9 @@ __pycache__/
 !.env.example
 node_modules/
 dist/
+.history
+Runway.excalidraw
+Take-home B Cash runway planner.pdf
+US-cash-flow.excalidraw
+Runway.png
+US-cash-flow.png

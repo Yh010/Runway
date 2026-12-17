@@ -1,0 +1,8 @@
+subsidiary,investment_id,value,settlement_days,haircut_pct
+Halden US,US-MMF,174000,1,0
+Halden US,US-TBILL,262000,2,0.2
+Halden US,US-CD,291000,5,1.5
+Halden UK,UK-MMF,63000,1,0
+Halden UK,UK-GILT,94000,2,0.3
+Halden India,IN-LIQUID,980000,1,0
+Halden India,IN-FD,820000,3,1

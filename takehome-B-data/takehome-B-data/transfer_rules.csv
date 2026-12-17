@@ -1,0 +1,7 @@
+from_subsidiary,to_subsidiary,transit_days,fee_pct
+Halden US,Halden UK,2,0.1
+Halden US,Halden India,3,0.15
+Halden UK,Halden US,2,0.15
+Halden UK,Halden India,2,0.1
+Halden India,Halden US,2,0.15
+Halden India,Halden UK,2,0.15

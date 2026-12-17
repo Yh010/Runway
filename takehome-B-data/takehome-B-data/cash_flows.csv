@@ -1,0 +1,120 @@
+subsidiary,date,category,amount,currency,status
+Halden India,04-01-2027,Office rent,-1297549,INR,confirmed
+Halden UK,04-01-2027,Office rent,-18960.86,GBP,confirmed
+Halden US,04-01-2027,Office rent,-60920.37,USD,confirmed
+Halden India,05-01-2027,Customer receipts,5893424,INR,confirmed
+Halden US,05-01-2027,Customer receipts,156994.13,USD,confirmed
+Halden UK,06-01-2027,Customer receipts,71140.95,GBP,confirmed
+Halden US,06-01-2027,Supplier payments,-179376.36,USD,confirmed
+Halden India,07-01-2027,Vendor payments,-3311665,INR,confirmed
+Halden UK,07-01-2027,Supplier payments,-53823.76,GBP,confirmed
+Halden US,07-01-2027,Customer receipts,159067.26,USD,confirmed
+Halden US,08-01-2027,Payroll,-260233.31,USD,confirmed
+Halden India,12-01-2027,Customer receipts,4302850,INR,confirmed
+Halden US,12-01-2027,Customer receipts,125241.91,USD,confirmed
+Halden UK,13-01-2027,Customer receipts,70597.78,GBP,confirmed
+Halden US,13-01-2027,Supplier payments,-165561.02,USD,confirmed
+Halden India,14-01-2027,Vendor payments,-3182180,INR,confirmed
+Halden UK,14-01-2027,Supplier payments,-51382.26,GBP,confirmed
+Halden US,14-01-2027,Annual equipment lease prepayment,-1982000,USD,confirmed
+Halden US,14-01-2027,Customer receipts,137279.38,USD,confirmed
+Halden India,19-01-2027,Customer receipts,4187384,INR,confirmed
+Halden US,19-01-2027,Customer receipts,179423.27,USD,confirmed
+Halden UK,20-01-2027,Customer receipts,77361.34,GBP,confirmed
+Halden US,20-01-2027,Customer milestone payment,2204000,USD,confirmed
+Halden US,20-01-2027,Supplier payments,-158526.99,USD,confirmed
+Halden India,21-01-2027,Vendor payments,-2703316,INR,confirmed
+Halden UK,21-01-2027,Supplier payments,-54588.81,GBP,confirmed
+Halden US,21-01-2027,Customer receipts,153851.22,USD,confirmed
+Halden US,22-01-2027,Payroll,-304253.89,USD,confirmed
+Halden India,26-01-2027,Customer receipts,4067091,INR,confirmed
+Halden US,26-01-2027,Customer receipts,179149.08,USD,confirmed
+Halden UK,27-01-2027,Customer receipts,73275.66,GBP,confirmed
+Halden US,27-01-2027,Supplier payments,-178826.37,USD,confirmed
+Halden India,28-01-2027,Vendor payments,-2787301,INR,confirmed
+Halden UK,28-01-2027,Supplier payments,-53150.91,GBP,confirmed
+Halden US,28-01-2027,Customer receipts,167316.67,USD,confirmed
+Halden India,29-01-2027,Payroll,-11046323,INR,confirmed
+Halden UK,29-01-2027,Payroll,-128987.32,GBP,confirmed
+Halden UK,29-01-2027,Payroll - salaries,-128987.32,GBP,confirmed
+Halden India,01-02-2027,Office rent,-1114852,INR,confirmed
+Halden UK,01-02-2027,Office rent,-15857.35,GBP,confirmed
+Halden US,01-02-2027,Office rent,-64847.08,USD,confirmed
+Halden India,02-02-2027,Customer receipts,4736184,INR,expected
+Halden US,02-02-2027,Customer receipts,166023.79,USD,expected
+Halden UK,03-02-2027,Customer receipts,94893.47,GBP,expected
+Halden US,03-02-2027,Supplier payments,-202603.79,USD,confirmed
+Halden India,04-02-2027,Vendor payments,-3095618,INR,confirmed
+Halden UK,04-02-2027,Supplier payments,-55079.63,GBP,confirmed
+Halden US,04-02-2027,Customer receipts,153997.01,USD,expected
+Halden US,05-02-2027,Payroll,-261379.94,USD,confirmed
+Halden India,09-02-2027,Customer receipts,5808596,INR,expected
+Halden US,09-02-2027,Customer receipts,159165.65,USD,expected
+Halden UK,10-02-2027,Customer receipts,84117,GBP,expected
+Halden US,10-02-2027,Supplier payments,-194166.89,USD,confirmed
+Halden India,11-02-2027,Vendor payments,-2991303,INR,confirmed
+Halden UK,11-02-2027,Supplier payments,-42856.68,GBP,confirmed
+Halden US,11-02-2027,Customer receipts,169669.46,USD,expected
+Halden India,16-02-2027,Customer receipts,4250921,INR,expected
+Halden US,16-02-2027,Customer receipts,158144.81,USD,expected
+Halden UK,17-02-2027,Customer receipts,97334.24,GBP,expected
+Halden US,17-02-2027,Supplier payments,-194062.23,USD,confirmed
+Halden India,18-02-2027,Vendor payments,-2633279,INR,confirmed
+Halden UK,18-02-2027,Supplier payments,-56296.22,GBP,confirmed
+Halden US,18-02-2027,Customer receipts,165874.74,USD,expected
+Halden US,19-02-2027,Payroll,-324402.43,USD,confirmed
+Halden India,23-02-2027,Customer receipts,5630534,INR,expected
+Halden US,23-02-2027,Customer receipts,171873.29,USD,expected
+Halden UK,24-02-2027,Customer receipts,94464.04,GBP,expected
+Halden US,24-02-2027,Supplier payments,-212784.87,USD,confirmed
+Halden India,25-02-2027,Vendor payments,-2567005,INR,confirmed
+Halden UK,25-02-2027,Supplier payments,-50568.93,GBP,confirmed
+Halden US,25-02-2027,Customer receipts,158288.16,USD,expected
+Halden India,26-02-2027,Payroll,-11232882,INR,confirmed
+Halden UK,26-02-2027,Payroll,-147405.32,GBP,confirmed
+Halden India,01-03-2027,Office rent,-1062352,INR,confirmed
+Halden UK,01-03-2027,Office rent,-16033.94,GBP,confirmed
+Halden US,01-03-2027,Office rent,-50284.94,USD,confirmed
+Halden India,02-03-2027,Customer receipts,5419666,INR,expected
+Halden US,02-03-2027,Customer receipts,124714.83,USD,expected
+Halden UK,03-03-2027,Customer receipts,79526.6,GBP,expected
+Halden US,03-03-2027,Supplier payments,-162075.47,USD,confirmed
+Halden India,04-03-2027,Vendor payments,-2657830,INR,confirmed
+Halden UK,04-03-2027,Supplier payments,-42751.44,GBP,confirmed
+Halden US,04-03-2027,Customer receipts,179498.47,USD,expected
+Halden US,05-03-2027,Payroll,-314187.5,USD,confirmed
+Halden India,09-03-2027,Customer receipts,4550189,INR,expected
+Halden US,09-03-2027,Customer receipts,178602.32,USD,expected
+Halden UK,10-03-2027,Customer receipts,72924.33,GBP,expected
+Halden US,10-03-2027,Supplier payments,-175162.36,USD,confirmed
+Halden India,11-03-2027,Vendor payments,-2869353,INR,confirmed
+Halden UK,11-03-2027,Supplier payments,-53900.06,GBP,confirmed
+Halden US,11-03-2027,Customer receipts,157251.07,USD,expected
+Halden India,16-03-2027,Customer receipts,4424821,INR,expected
+Halden US,16-03-2027,Customer receipts,175363.99,USD,expected
+Halden UK,17-03-2027,Customer receipts,79037,GBP,expected
+Halden US,17-03-2027,Supplier payments,-219938.38,USD,confirmed
+Halden India,18-03-2027,Vendor payments,-2824887,INR,confirmed
+Halden UK,18-03-2027,Supplier payments,-52674.11,GBP,confirmed
+Halden US,18-03-2027,Customer receipts,143223.54,USD,expected
+Halden US,19-03-2027,Payroll,-292685.43,USD,confirmed
+Halden India,23-03-2027,Customer receipts,5201848,INR,expected
+Halden US,23-03-2027,Customer receipts,140299.85,USD,expected
+Halden UK,24-03-2027,Customer receipts,90309.2,GBP,expected
+Halden US,24-03-2027,Supplier payments,-199569.11,USD,confirmed
+Halden India,25-03-2027,Vendor payments,-3190262,INR,confirmed
+Halden UK,25-03-2027,Supplier payments,-56778.07,GBP,confirmed
+Halden US,25-03-2027,Customer receipts,146011.77,USD,expected
+Halden India,30-03-2027,Customer receipts,5836320,INR,expected
+Halden US,30-03-2027,Customer receipts,123201.27,USD,expected
+Halden India,31-03-2027,Payroll,-11571261,INR,confirmed
+Halden UK,31-03-2027,Customer receipts,95810.34,GBP,expected
+Halden UK,31-03-2027,Payroll,-136668.33,GBP,confirmed
+Halden US,31-03-2027,Supplier payments,-203828.91,USD,confirmed
+Halden India,01-04-2027,Office rent,-1171095,INR,confirmed
+Halden India,01-04-2027,Vendor payments,-2804025,INR,confirmed
+Halden UK,01-04-2027,Office rent,-17995.55,GBP,confirmed
+Halden UK,01-04-2027,Supplier payments,-42694.11,GBP,confirmed
+Halden US,01-04-2027,Customer receipts,166555.59,USD,expected
+Halden US,01-04-2027,Office rent,-65793.67,USD,confirmed
+Halden US,02-04-2027,Payroll,-293038.91,USD,confirmed

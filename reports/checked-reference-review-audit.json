@@ -1,0 +1,1169 @@
+{
+  "summary": {
+    "questions": 17,
+    "accuracy": 1,
+    "exact_call_rate": 1,
+    "mean_latency_ms": 32052.36,
+    "api_cost_usd": 0.0,
+    "errors": 0
+  },
+  "results": [
+    {
+      "question": "What is the US closing cash balance in week 1?",
+      "expected": 546531.35,
+      "expected_tool": "balance",
+      "expected_arguments": {
+        "subsidiary": "US",
+        "week": 1
+      },
+      "actual": {
+        "tool": "balance",
+        "arguments": {
+          "subsidiary": "US",
+          "week": 1
+        },
+        "value": 546531.35,
+        "answer": "US week 1 balance before funding is USD 546,531.35.",
+        "facts": {
+          "metric": "balance",
+          "company": "Halden US",
+          "timing": "before funding",
+          "Friday closing cash vs required buffer": "above",
+          "closing cash sign": "positive",
+          "buffer shortfall": "none"
+        },
+        "calls": [
+          {
+            "tool": "balance",
+            "arguments": {
+              "subsidiary": "US",
+              "week": 1
+            }
+          }
+        ],
+        "evidence": "US week 1 balance before funding is USD 546,531.35.",
+        "verification": {
+          "status": "fallback",
+          "reason": "missing or conflicting buffer comparison"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "balance US week 1"
+        },
+        "plan": [
+          {
+            "intent": "balance",
+            "proposed": [
+              "funded_balance"
+            ],
+            "steps": [
+              {
+                "tool": "balance",
+                "arguments": {
+                  "subsidiary": "US",
+                  "week": 1
+                }
+              }
+            ],
+            "adjusted": true
+          }
+        ],
+        "latency_ms": 40519.36,
+        "cost_usd": 0.0
+      },
+      "correct": true,
+      "exact_call": true
+    },
+    {
+      "question": "What is the UK closing cash balance in week 4?",
+      "expected": 59494.49,
+      "expected_tool": "balance",
+      "expected_arguments": {
+        "subsidiary": "UK",
+        "week": 4
+      },
+      "actual": {
+        "tool": "balance",
+        "arguments": {
+          "subsidiary": "UK",
+          "week": 4
+        },
+        "value": 59494.49,
+        "answer": "Halden UK's Friday closing cash is below the required buffer, creating a shortfall despite positive cash sign.\nUK week 4 balance before funding is GBP 59,494.49.",
+        "facts": {
+          "metric": "balance",
+          "company": "Halden UK",
+          "timing": "before funding",
+          "Friday closing cash vs required buffer": "below",
+          "closing cash sign": "positive",
+          "buffer shortfall": "present"
+        },
+        "calls": [
+          {
+            "tool": "balance",
+            "arguments": {
+              "subsidiary": "UK",
+              "week": 4
+            }
+          }
+        ],
+        "evidence": "UK week 4 balance before funding is GBP 59,494.49.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "balance UK week 4"
+        },
+        "plan": [
+          {
+            "intent": "balance",
+            "proposed": [
+              "funded_balance"
+            ],
+            "steps": [
+              {
+                "tool": "balance",
+                "arguments": {
+                  "subsidiary": "UK",
+                  "week": 4
+                }
+              }
+            ],
+            "adjusted": true
+          }
+        ],
+        "latency_ms": 36385.54,
+        "cost_usd": 0.0
+      },
+      "correct": true,
+      "exact_call": true
+    },
+    {
+      "question": "What is the India closing cash balance in week 8?",
+      "expected": 8413711.0,
+      "expected_tool": "balance",
+      "expected_arguments": {
+        "subsidiary": "India",
+        "week": 8
+      },
+      "actual": {
+        "tool": "balance",
+        "arguments": {
+          "subsidiary": "India",
+          "week": 8
+        },
+        "value": 8413711.0,
+        "answer": "Halden India's Friday closing cash is below the required buffer, indicating a present buffer shortfall despite positive closing cash.\nIndia week 8 balance before funding is INR 8,413,711.00.",
+        "facts": {
+          "metric": "balance",
+          "company": "Halden India",
+          "timing": "before funding",
+          "Friday closing cash vs required buffer": "below",
+          "closing cash sign": "positive",
+          "buffer shortfall": "present"
+        },
+        "calls": [
+          {
+            "tool": "balance",
+            "arguments": {
+              "subsidiary": "India",
+              "week": 8
+            }
+          }
+        ],
+        "evidence": "India week 8 balance before funding is INR 8,413,711.00.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "balance India week 8"
+        },
+        "plan": [
+          {
+            "intent": "balance",
+            "proposed": [
+              "funded_balance"
+            ],
+            "steps": [
+              {
+                "tool": "balance",
+                "arguments": {
+                  "subsidiary": "India",
+                  "week": 8
+                }
+              }
+            ],
+            "adjusted": true
+          }
+        ],
+        "latency_ms": 41875.61,
+        "cost_usd": 0.0
+      },
+      "correct": true,
+      "exact_call": true
+    },
+    {
+      "question": "What is the US closing cash balance in week 13?",
+      "expected": 310572.31,
+      "expected_tool": "balance",
+      "expected_arguments": {
+        "subsidiary": "US",
+        "week": 13
+      },
+      "actual": {
+        "tool": "balance",
+        "arguments": {
+          "subsidiary": "US",
+          "week": 13
+        },
+        "value": 310572.31,
+        "answer": "Halden US has a buffer shortfall before funding due to closing cash being below the required buffer despite a positive closing cash sign.\nUS week 13 balance before funding is USD 310,572.31.",
+        "facts": {
+          "metric": "balance",
+          "company": "Halden US",
+          "timing": "before funding",
+          "Friday closing cash vs required buffer": "below",
+          "closing cash sign": "positive",
+          "buffer shortfall": "present"
+        },
+        "calls": [
+          {
+            "tool": "balance",
+            "arguments": {
+              "subsidiary": "US",
+              "week": 13
+            }
+          }
+        ],
+        "evidence": "US week 13 balance before funding is USD 310,572.31.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "balance US week 13"
+        },
+        "plan": [
+          {
+            "intent": "balance",
+            "proposed": [
+              "funded_balance"
+            ],
+            "steps": [
+              {
+                "tool": "balance",
+                "arguments": {
+                  "subsidiary": "US",
+                  "week": 13
+                }
+              }
+            ],
+            "adjusted": true
+          }
+        ],
+        "latency_ms": 44873.54,
+        "cost_usd": 0.0
+      },
+      "correct": true,
+      "exact_call": true
+    },
+    {
+      "question": "How much is US short of its buffer in week 2?",
+      "expected": 1738508.38,
+      "expected_tool": "shortfall",
+      "expected_arguments": {
+        "subsidiary": "US",
+        "week": 2
+      },
+      "actual": {
+        "tool": "shortfall",
+        "arguments": {
+          "subsidiary": "US",
+          "week": 2
+        },
+        "value": 1738508.38,
+        "answer": "Halden US has a buffer shortfall before funding due to Friday closing cash being below required buffer.\nUS week 2 shortfall before funding is USD 1,738,508.38.",
+        "facts": {
+          "metric": "shortfall",
+          "company": "Halden US",
+          "timing": "before funding",
+          "Friday closing cash vs required buffer": "below",
+          "closing cash sign": "negative",
+          "buffer shortfall": "present"
+        },
+        "calls": [
+          {
+            "tool": "shortfall",
+            "arguments": {
+              "subsidiary": "US",
+              "week": 2
+            }
+          }
+        ],
+        "evidence": "US week 2 shortfall before funding is USD 1,738,508.38.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "shortfall US week 2"
+        },
+        "plan": [
+          {
+            "intent": "shortfall",
+            "proposed": [
+              "funded_shortfall"
+            ],
+            "steps": [
+              {
+                "tool": "shortfall",
+                "arguments": {
+                  "subsidiary": "US",
+                  "week": 2
+                }
+              }
+            ],
+            "adjusted": true
+          }
+        ],
+        "latency_ms": 44714.83,
+        "cost_usd": 0.0
+      },
+      "correct": true,
+      "exact_call": true
+    },
+    {
+      "question": "How much is India short of its buffer in week 13?",
+      "expected": 6304510.0,
+      "expected_tool": "shortfall",
+      "expected_arguments": {
+        "subsidiary": "India",
+        "week": 13
+      },
+      "actual": {
+        "tool": "shortfall",
+        "arguments": {
+          "subsidiary": "India",
+          "week": 13
+        },
+        "value": 6304510.0,
+        "answer": "India week 13 shortfall before funding is INR 6,304,510.00.",
+        "facts": {
+          "metric": "shortfall",
+          "company": "Halden India",
+          "timing": "before funding",
+          "Friday closing cash vs required buffer": "below",
+          "closing cash sign": "positive",
+          "buffer shortfall": "present"
+        },
+        "calls": [
+          {
+            "tool": "shortfall",
+            "arguments": {
+              "subsidiary": "India",
+              "week": 13
+            }
+          }
+        ],
+        "evidence": "India week 13 shortfall before funding is INR 6,304,510.00.",
+        "verification": {
+          "status": "fallback",
+          "reason": "unproven causality"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "shortfall India week 13"
+        },
+        "plan": [
+          {
+            "intent": "shortfall",
+            "proposed": [
+              "funded_shortfall"
+            ],
+            "steps": [
+              {
+                "tool": "shortfall",
+                "arguments": {
+                  "subsidiary": "India",
+                  "week": 13
+                }
+              }
+            ],
+            "adjusted": true
+          }
+        ],
+        "latency_ms": 33881.86,
+        "cost_usd": 0.0
+      },
+      "correct": true,
+      "exact_call": true
+    },
+    {
+      "question": "How much is UK short of its buffer in week 6?",
+      "expected": 25288.7,
+      "expected_tool": "shortfall",
+      "expected_arguments": {
+        "subsidiary": "UK",
+        "week": 6
+      },
+      "actual": {
+        "tool": "shortfall",
+        "arguments": {
+          "subsidiary": "UK",
+          "week": 6
+        },
+        "value": 25288.7,
+        "answer": "Halden UK has a buffer shortfall before funding due to closing cash being below the required buffer despite a positive closing cash sign.\nUK week 6 shortfall before funding is GBP 25,288.70.",
+        "facts": {
+          "metric": "shortfall",
+          "company": "Halden UK",
+          "timing": "before funding",
+          "Friday closing cash vs required buffer": "below",
+          "closing cash sign": "positive",
+          "buffer shortfall": "present"
+        },
+        "calls": [
+          {
+            "tool": "shortfall",
+            "arguments": {
+              "subsidiary": "UK",
+              "week": 6
+            }
+          }
+        ],
+        "evidence": "UK week 6 shortfall before funding is GBP 25,288.70.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "shortfall UK week 6"
+        },
+        "plan": [
+          {
+            "intent": "shortfall",
+            "proposed": [
+              "funded_shortfall"
+            ],
+            "steps": [
+              {
+                "tool": "shortfall",
+                "arguments": {
+                  "subsidiary": "UK",
+                  "week": 6
+                }
+              }
+            ],
+            "adjusted": true
+          }
+        ],
+        "latency_ms": 29168.76,
+        "cost_usd": 0.0
+      },
+      "correct": true,
+      "exact_call": true
+    },
+    {
+      "question": "When does US first breach its buffer?",
+      "expected": 2,
+      "expected_tool": "first_breach",
+      "expected_arguments": {
+        "subsidiary": "US"
+      },
+      "actual": {
+        "tool": "first_breach",
+        "arguments": {
+          "subsidiary": "US"
+        },
+        "value": 2,
+        "answer": "Halden US experienced a first buffer breach before funding\nHalden US first breaches in week 2 (2027-01-15), short by USD 1,738,508.38 before funding.",
+        "facts": {
+          "metric": "first breach",
+          "company": "Halden US",
+          "first buffer breach by": [
+            "Halden US"
+          ],
+          "timing": "before funding"
+        },
+        "calls": [
+          {
+            "tool": "first_breach",
+            "arguments": {
+              "subsidiary": "US"
+            }
+          }
+        ],
+        "evidence": "Halden US first breaches in week 2 (2027-01-15), short by USD 1,738,508.38 before funding.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "When does US first breach its buffer?"
+        },
+        "plan": [
+          {
+            "intent": "first_breach",
+            "proposed": [
+              "first_breach"
+            ],
+            "steps": [
+              {
+                "tool": "first_breach",
+                "arguments": {
+                  "subsidiary": "US"
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 40484.02,
+        "cost_usd": 0.0
+      },
+      "correct": true,
+      "exact_call": true
+    },
+    {
+      "question": "When does UK first breach its buffer?",
+      "expected": 4,
+      "expected_tool": "first_breach",
+      "expected_arguments": {
+        "subsidiary": "UK"
+      },
+      "actual": {
+        "tool": "first_breach",
+        "arguments": {
+          "subsidiary": "UK"
+        },
+        "value": 4,
+        "answer": "Halden UK's first buffer breach occurred before funding\nHalden UK first breaches in week 4 (2027-01-29), short by GBP 90,505.51 before funding.",
+        "facts": {
+          "metric": "first breach",
+          "company": "Halden UK",
+          "first buffer breach by": [
+            "Halden UK"
+          ],
+          "timing": "before funding"
+        },
+        "calls": [
+          {
+            "tool": "first_breach",
+            "arguments": {
+              "subsidiary": "UK"
+            }
+          }
+        ],
+        "evidence": "Halden UK first breaches in week 4 (2027-01-29), short by GBP 90,505.51 before funding.",
+        "verification": {
+          "status": "verified",
+          "attempts": 2,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "When does UK first breach its buffer?"
+        },
+        "plan": [
+          {
+            "intent": "first_breach",
+            "proposed": [
+              "first_breach"
+            ],
+            "steps": [
+              {
+                "tool": "first_breach",
+                "arguments": {
+                  "subsidiary": "UK"
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 35348.83,
+        "cost_usd": 0.0
+      },
+      "correct": true,
+      "exact_call": true
+    },
+    {
+      "question": "When does India first breach its buffer?",
+      "expected": 4,
+      "expected_tool": "first_breach",
+      "expected_arguments": {
+        "subsidiary": "India"
+      },
+      "actual": {
+        "tool": "first_breach",
+        "arguments": {
+          "subsidiary": "India"
+        },
+        "value": 4,
+        "answer": "Halden India's first buffer breach occurred before funding\nHalden India first breaches in week 4 (2027-01-29), short by INR 377,585.00 before funding.",
+        "facts": {
+          "metric": "first breach",
+          "company": "Halden India",
+          "first buffer breach by": [
+            "Halden India"
+          ],
+          "timing": "before funding"
+        },
+        "calls": [
+          {
+            "tool": "first_breach",
+            "arguments": {
+              "subsidiary": "India"
+            }
+          }
+        ],
+        "evidence": "Halden India first breaches in week 4 (2027-01-29), short by INR 377,585.00 before funding.",
+        "verification": {
+          "status": "verified",
+          "attempts": 2,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "When does India first breach its buffer?"
+        },
+        "plan": [
+          {
+            "intent": "first_breach",
+            "proposed": [
+              "first_breach"
+            ],
+            "steps": [
+              {
+                "tool": "first_breach",
+                "arguments": {
+                  "subsidiary": "India"
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 25189.8,
+        "cost_usd": 0.0
+      },
+      "correct": true,
+      "exact_call": true
+    },
+    {
+      "question": "Which subsidiary is closest to breaching in week 6?",
+      "expected": "UK",
+      "expected_tool": "closest",
+      "expected_arguments": {
+        "week": 6
+      },
+      "actual": {
+        "tool": "closest",
+        "arguments": {
+          "week": 6
+        },
+        "value": "UK",
+        "answer": "Halden UK's position is below minimum as a percentage of buffer\nHalden UK is closest in week 6, 16.86% below its buffer before funding.",
+        "facts": {
+          "metric": "closest to minimum as a percentage of buffer",
+          "company": "Halden UK",
+          "position": "below minimum"
+        },
+        "calls": [
+          {
+            "tool": "closest",
+            "arguments": {
+              "week": 6
+            }
+          }
+        ],
+        "evidence": "Halden UK is closest in week 6, 16.86% below its buffer before funding.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "Which subsidiary is closest to breaching in week 6?"
+        },
+        "plan": [
+          {
+            "intent": "closest",
+            "proposed": [
+              "closest"
+            ],
+            "steps": [
+              {
+                "tool": "closest",
+                "arguments": {
+                  "week": 6
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 19862.53,
+        "cost_usd": 0.0
+      },
+      "correct": true,
+      "exact_call": true
+    },
+    {
+      "question": "Which subsidiary is closest to breaching in week 12?",
+      "expected": "UK",
+      "expected_tool": "closest",
+      "expected_arguments": {
+        "week": 12
+      },
+      "actual": {
+        "tool": "closest",
+        "arguments": {
+          "week": 12
+        },
+        "value": "UK",
+        "answer": "Halden UK's position is above minimum as a percentage of buffer\nHalden UK is closest in week 12, 7.93% above its buffer before funding.",
+        "facts": {
+          "metric": "closest to minimum as a percentage of buffer",
+          "company": "Halden UK",
+          "position": "above minimum"
+        },
+        "calls": [
+          {
+            "tool": "closest",
+            "arguments": {
+              "week": 12
+            }
+          }
+        ],
+        "evidence": "Halden UK is closest in week 12, 7.93% above its buffer before funding.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "Which subsidiary is closest to breaching in week 12?"
+        },
+        "plan": [
+          {
+            "intent": "closest",
+            "proposed": [
+              "closest"
+            ],
+            "steps": [
+              {
+                "tool": "closest",
+                "arguments": {
+                  "week": 12
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 18335.9,
+        "cost_usd": 0.0
+      },
+      "correct": true,
+      "exact_call": true
+    },
+    {
+      "question": "What if India's payroll moves one week earlier? Give the week 3 closing cash.",
+      "expected": 10342625.0,
+      "expected_tool": "scenario",
+      "expected_arguments": {
+        "subsidiary": "India",
+        "week": 3,
+        "change": "payroll_earlier"
+      },
+      "actual": {
+        "tool": "scenario",
+        "arguments": {
+          "subsidiary": "India",
+          "week": 3,
+          "change": "payroll_earlier"
+        },
+        "answer": "Halden India payroll cash balances were below baseline due to earlier payments.\nWith payroll 1 week earlier, India closes week 3 at INR 10,342,625.00 before funding. Changed Friday balances (INR): W3 10,342,625.00, W7 5,350,182.00, W12 3,834,290.00.",
+        "value": 10342625.0,
+        "calls": [
+          {
+            "tool": "scenario",
+            "arguments": {
+              "subsidiary": "India",
+              "week": 3,
+              "change": "payroll_earlier"
+            }
+          }
+        ],
+        "facts": {
+          "flow": "payroll",
+          "scope": "Halden India",
+          "payment amount": "unchanged",
+          "timing": "earlier",
+          "affected Friday cash balances vs baseline": [
+            "below"
+          ],
+          "closing cash vs baseline for reported week": "below"
+        },
+        "evidence": "With payroll 1 week earlier, India closes week 3 at INR 10,342,625.00 before funding. Changed Friday balances (INR): W3 10,342,625.00, W7 5,350,182.00, W12 3,834,290.00.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "scenario India week 3"
+        },
+        "plan": [
+          {
+            "intent": "scenario",
+            "proposed": [
+              "scenario"
+            ],
+            "steps": [
+              {
+                "tool": "scenario",
+                "arguments": {
+                  "subsidiary": "India",
+                  "week": 3,
+                  "change": "payroll_earlier"
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 32001.48,
+        "cost_usd": 0.0
+      },
+      "correct": true,
+      "exact_call": true
+    },
+    {
+      "question": "What if UK's payroll moves one week earlier? Give the week 7 closing cash.",
+      "expected": 18344.0,
+      "expected_tool": "scenario",
+      "expected_arguments": {
+        "subsidiary": "UK",
+        "week": 7,
+        "change": "payroll_earlier"
+      },
+      "actual": {
+        "tool": "scenario",
+        "arguments": {
+          "subsidiary": "UK",
+          "week": 7,
+          "change": "payroll_earlier"
+        },
+        "answer": "Halden UK payroll cash balances were below baseline due to earlier payments.\nWith payroll 1 week earlier, UK closes week 7 at GBP 18,344.00 before funding. Changed Friday balances (GBP): W3 39,369.74, W7 18,344.00, W12 25,230.29.",
+        "value": 18344.0,
+        "calls": [
+          {
+            "tool": "scenario",
+            "arguments": {
+              "subsidiary": "UK",
+              "week": 7,
+              "change": "payroll_earlier"
+            }
+          }
+        ],
+        "facts": {
+          "flow": "payroll",
+          "scope": "Halden UK",
+          "payment amount": "unchanged",
+          "timing": "earlier",
+          "affected Friday cash balances vs baseline": [
+            "below"
+          ],
+          "closing cash vs baseline for reported week": "below"
+        },
+        "evidence": "With payroll 1 week earlier, UK closes week 7 at GBP 18,344.00 before funding. Changed Friday balances (GBP): W3 39,369.74, W7 18,344.00, W12 25,230.29.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "scenario UK week 7"
+        },
+        "plan": [
+          {
+            "intent": "scenario",
+            "proposed": [
+              "scenario"
+            ],
+            "steps": [
+              {
+                "tool": "scenario",
+                "arguments": {
+                  "subsidiary": "UK",
+                  "week": 7,
+                  "change": "payroll_earlier"
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 28975.62,
+        "cost_usd": 0.0
+      },
+      "correct": true,
+      "exact_call": true
+    },
+    {
+      "question": "What if US's expected receipts arrive two weeks late? Give the week 9 closing cash.",
+      "expected": -104295.07,
+      "expected_tool": "scenario",
+      "expected_arguments": {
+        "subsidiary": "US",
+        "week": 9,
+        "change": "receipts_late"
+      },
+      "actual": {
+        "tool": "scenario",
+        "arguments": {
+          "subsidiary": "US",
+          "week": 9,
+          "change": "receipts_late"
+        },
+        "answer": "Halden US cash balances are below baseline due to expected receipts timing later\nWith expected receipts 2 weeks later, US closes week 9 at USD -104,295.07 before funding. Changed Friday balances (USD): W5 374,793.80, W6 180,626.91, W7 -17,816.95, W8 98,233.29, W9 -104,295.07, W10 50,704.02, W11 -157,706.49, W12 -21,422.21, W13 -265,496.17.",
+        "value": -104295.07,
+        "calls": [
+          {
+            "tool": "scenario",
+            "arguments": {
+              "subsidiary": "US",
+              "week": 9,
+              "change": "receipts_late"
+            }
+          }
+        ],
+        "facts": {
+          "flow": "expected receipts",
+          "scope": "Halden US",
+          "payment amount": "unchanged",
+          "timing": "later",
+          "affected Friday cash balances vs baseline": [
+            "below"
+          ],
+          "closing cash vs baseline for reported week": "below"
+        },
+        "evidence": "With expected receipts 2 weeks later, US closes week 9 at USD -104,295.07 before funding. Changed Friday balances (USD): W5 374,793.80, W6 180,626.91, W7 -17,816.95, W8 98,233.29, W9 -104,295.07, W10 50,704.02, W11 -157,706.49, W12 -21,422.21, W13 -265,496.17.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "scenario US week 9"
+        },
+        "plan": [
+          {
+            "intent": "scenario",
+            "proposed": [
+              "scenario"
+            ],
+            "steps": [
+              {
+                "tool": "scenario",
+                "arguments": {
+                  "subsidiary": "US",
+                  "week": 9,
+                  "change": "receipts_late"
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 25248.27,
+        "cost_usd": 0.0
+      },
+      "correct": true,
+      "exact_call": true
+    },
+    {
+      "question": "What if India's expected receipts arrive two weeks late? Give the week 13 closing cash.",
+      "expected": -5342678.0,
+      "expected_tool": "scenario",
+      "expected_arguments": {
+        "subsidiary": "India",
+        "week": 13,
+        "change": "receipts_late"
+      },
+      "actual": {
+        "tool": "scenario",
+        "arguments": {
+          "subsidiary": "India",
+          "week": 13,
+          "change": "receipts_late"
+        },
+        "answer": "Halden India's closing cash for the reported week is below baseline due to expected receipts timing later than usual, with payment amounts unchanged.\nWith expected receipts 2 weeks later, India closes week 13 at INR -5,342,678.00 before funding. Changed Friday balances (INR): W5 7,411,945.00, W6 4,420,642.00, W7 6,523,547.00, W8 -1,467,744.00, W9 -937,005.00, W10 1,824,176.00, W11 4,418,955.00, W12 5,778,882.00, W13 -5,342,678.00.",
+        "value": -5342678.0,
+        "calls": [
+          {
+            "tool": "scenario",
+            "arguments": {
+              "subsidiary": "India",
+              "week": 13,
+              "change": "receipts_late"
+            }
+          }
+        ],
+        "facts": {
+          "flow": "expected receipts",
+          "scope": "Halden India",
+          "payment amount": "unchanged",
+          "timing": "later",
+          "affected Friday cash balances vs baseline": [
+            "below"
+          ],
+          "closing cash vs baseline for reported week": "below"
+        },
+        "evidence": "With expected receipts 2 weeks later, India closes week 13 at INR -5,342,678.00 before funding. Changed Friday balances (INR): W5 7,411,945.00, W6 4,420,642.00, W7 6,523,547.00, W8 -1,467,744.00, W9 -937,005.00, W10 1,824,176.00, W11 4,418,955.00, W12 5,778,882.00, W13 -5,342,678.00.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "scenario India week 13"
+        },
+        "plan": [
+          {
+            "intent": "scenario",
+            "proposed": [
+              "scenario"
+            ],
+            "steps": [
+              {
+                "tool": "scenario",
+                "arguments": {
+                  "subsidiary": "India",
+                  "week": 13,
+                  "change": "receipts_late"
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 29509.17,
+        "cost_usd": 0.0
+      },
+      "correct": true,
+      "exact_call": true
+    },
+    {
+      "question": "What unavoidable shortfall remains after funding?",
+      "expected": 20820.38,
+      "expected_tool": "plan_shortfall",
+      "expected_arguments": {},
+      "actual": {
+        "tool": "plan_shortfall",
+        "arguments": {},
+        "value": 20820.38,
+        "answer": "The sum of remaining Friday buffer gaps after funding is positive.\nTotal remaining weekly shortfalls over 13 weeks is USD 20,820.38.",
+        "facts": {
+          "metric": "sum of remaining Friday buffer gaps after funding",
+          "amount": "positive"
+        },
+        "calls": [
+          {
+            "tool": "plan_shortfall",
+            "arguments": {}
+          }
+        ],
+        "evidence": "Total remaining weekly shortfalls over 13 weeks is USD 20,820.38.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "What unavoidable shortfall remains after funding?"
+        },
+        "plan": [
+          {
+            "intent": "plan_shortfall",
+            "proposed": [
+              "plan_shortfall"
+            ],
+            "steps": [
+              {
+                "tool": "plan_shortfall",
+                "arguments": {}
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 18514.99,
+        "cost_usd": 0.0
+      },
+      "correct": true,
+      "exact_call": true
+    }
+  ],
+  "review": {
+    "source": "checked-reference.json",
+    "method": "Live explanation and Python checks on saved calls and evidence. Latency is from the original run.",
+    "passed": 17,
+    "summaries": 16
+  },
+  "audit": {
+    "source": "checked-reference-review.json",
+    "method": "Checked all saved summaries. Retried failed first attempts live. Original latency excludes replay.",
+    "retries": [
+      6,
+      9,
+      10
+    ],
+    "counts": {
+      "fallback": 2,
+      "verified": 15
+    },
+    "passed": 17,
+    "total": 17
+  }
+}

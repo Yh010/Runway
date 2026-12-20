@@ -1,0 +1,192 @@
+[
+  {
+    "question": "What is the US closing cash balance in week 1?",
+    "expected": [
+      "balance"
+    ],
+    "actual": [
+      "balance"
+    ],
+    "passed": true
+  },
+  {
+    "question": "What is the UK closing cash balance in week 4?",
+    "expected": [
+      "balance"
+    ],
+    "actual": [
+      "balance"
+    ],
+    "passed": true
+  },
+  {
+    "question": "What is the India closing cash balance in week 8?",
+    "expected": [
+      "balance"
+    ],
+    "actual": [
+      "balance"
+    ],
+    "passed": true
+  },
+  {
+    "question": "What is the US closing cash balance in week 13?",
+    "expected": [
+      "balance"
+    ],
+    "actual": [
+      "balance"
+    ],
+    "passed": true
+  },
+  {
+    "question": "How much is US short of its buffer in week 2?",
+    "expected": [
+      "shortfall"
+    ],
+    "actual": [
+      "shortfall"
+    ],
+    "passed": true
+  },
+  {
+    "question": "How much is India short of its buffer in week 13?",
+    "expected": [
+      "shortfall"
+    ],
+    "actual": [
+      "shortfall"
+    ],
+    "passed": true
+  },
+  {
+    "question": "How much is UK short of its buffer in week 6?",
+    "expected": [
+      "shortfall"
+    ],
+    "actual": [
+      "shortfall"
+    ],
+    "passed": true
+  },
+  {
+    "question": "US closing balance AFTER funding in week 2?",
+    "expected": [
+      "funded_balance"
+    ],
+    "actual": [
+      "funded_balance"
+    ],
+    "passed": true
+  },
+  {
+    "question": "UK shortfall after funding in week 4?",
+    "expected": [
+      "funded_shortfall"
+    ],
+    "actual": [
+      "funded_shortfall"
+    ],
+    "passed": true
+  },
+  {
+    "question": "US opening balance in week 2?",
+    "expected": [
+      "opening"
+    ],
+    "actual": [
+      "opening"
+    ],
+    "passed": true
+  },
+  {
+    "question": "What is the US cash balance on January 15, 2027?",
+    "expected": [
+      "balance"
+    ],
+    "actual": [
+      "balance"
+    ],
+    "passed": true
+  },
+  {
+    "question": "Compare US and UK closing balances in week 4.",
+    "expected": [
+      "balance"
+    ],
+    "actual": [
+      "balance"
+    ],
+    "passed": true
+  },
+  {
+    "question": "List every week India falls below its buffer.",
+    "expected": [
+      "breach_weeks"
+    ],
+    "actual": [
+      "breach_weeks"
+    ],
+    "passed": true
+  },
+  {
+    "question": "What is the US closing cash balance in week 2?",
+    "expected": [
+      "balance"
+    ],
+    "actual": [
+      "balance"
+    ],
+    "passed": true
+  },
+  {
+    "question": "What is the US shortfall before funding in week 2?",
+    "expected": [
+      "shortfall"
+    ],
+    "actual": [
+      "shortfall"
+    ],
+    "passed": true
+  },
+  {
+    "question": "What is the UK closing balance before funding in week 4?",
+    "expected": [
+      "balance"
+    ],
+    "actual": [
+      "balance"
+    ],
+    "passed": true
+  },
+  {
+    "question": "Tell me what the UK has left in the bank at the end of W4",
+    "expected": [
+      "balance"
+    ],
+    "actual": [
+      "balance"
+    ],
+    "passed": true
+  },
+  {
+    "question": "Which weeks does India breach after funding?",
+    "expected": [
+      "funded_breach_weeks"
+    ],
+    "actual": [
+      "funded_breach_weeks"
+    ],
+    "passed": true
+  },
+  {
+    "question": "What is the US shortfall after funding in week 2?",
+    "expected": [
+      "funded_shortfall"
+    ],
+    "actual": [
+      "funded_shortfall"
+    ],
+    "passed": true
+  }
+]

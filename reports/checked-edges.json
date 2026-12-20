@@ -1,0 +1,503 @@
+{
+  "model": "qwen3:4b",
+  "passed": 12,
+  "records": [
+    {
+      "question": "How much did the US receive from India in week 2?",
+      "expected_calls": [
+        "transfer"
+      ],
+      "expected_value": 111354.23,
+      "passed": true,
+      "response": {
+        "tool": "transfer",
+        "arguments": {
+          "sender": "India",
+          "recipient": "US",
+          "week": 2,
+          "received": true
+        },
+        "value": 111354.23,
+        "answer": "Halden India transfers funds to Halden US with positive received amount.\nHalden US received USD 111,354.23 from Halden India in week 2. INR 9,696,680.00 on 2027-01-13 (USD 111,354.23 arrived on 2027-01-15).",
+        "facts": {
+          "metric": "transfer",
+          "sender": "Halden India",
+          "recipient": "Halden US",
+          "measure": "received",
+          "amount": "positive"
+        },
+        "calls": [
+          {
+            "tool": "transfer",
+            "arguments": {
+              "sender": "India",
+              "recipient": "US",
+              "week": 2,
+              "received": true
+            }
+          }
+        ],
+        "evidence": "Halden US received USD 111,354.23 from Halden India in week 2. INR 9,696,680.00 on 2027-01-13 (USD 111,354.23 arrived on 2027-01-15).",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "How much did the US receive from India in week 2?"
+        },
+        "plan": [
+          {
+            "intent": "received",
+            "proposed": [
+              "received"
+            ],
+            "steps": [
+              {
+                "tool": "transfer",
+                "arguments": {
+                  "sender": "India",
+                  "recipient": "US",
+                  "week": 2,
+                  "received": true
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 14926.47,
+        "cost_usd": 0.0
+      }
+    },
+    {
+      "question": "US opening and closing balances for week 2",
+      "expected_calls": [
+        "opening",
+        "balance"
+      ],
+      "expected_value": [
+        546531.35,
+        -1338508.38
+      ],
+      "passed": true,
+      "response": {
+        "tool": "multi",
+        "arguments": {
+          "steps": [
+            {
+              "tool": "opening",
+              "arguments": {
+                "subsidiary": "US",
+                "week": 2
+              }
+            },
+            {
+              "tool": "balance",
+              "arguments": {
+                "subsidiary": "US",
+                "week": 2
+              }
+            }
+          ]
+        },
+        "facts": [
+          {
+            "metric": "opening",
+            "company": "Halden US",
+            "timing": "before funding",
+            "opening cash": "positive",
+            "cash at start vs Friday minimum": "above"
+          },
+          {
+            "metric": "balance",
+            "company": "Halden US",
+            "timing": "before funding",
+            "Friday closing cash vs required buffer": "below",
+            "closing cash sign": "negative",
+            "buffer shortfall": "present"
+          }
+        ],
+        "value": [
+          546531.35,
+          -1338508.38
+        ],
+        "calls": [
+          {
+            "tool": "opening",
+            "arguments": {
+              "subsidiary": "US",
+              "week": 2
+            }
+          },
+          {
+            "tool": "balance",
+            "arguments": {
+              "subsidiary": "US",
+              "week": 2
+            }
+          }
+        ],
+        "answer": "Halden US cash forecast shows Friday closing cash below buffer with negative sign.\nUS week 2 opening balance before funding is USD 546,531.35.\nUS week 2 balance before funding is USD -1,338,508.38.",
+        "evidence": "US week 2 opening balance before funding is USD 546,531.35.\nUS week 2 balance before funding is USD -1,338,508.38.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "US opening and closing balances for week 2"
+        },
+        "plan": [
+          {
+            "intent": "opening",
+            "proposed": [
+              "opening"
+            ],
+            "steps": [
+              {
+                "tool": "opening",
+                "arguments": {
+                  "subsidiary": "US",
+                  "week": 2
+                }
+              }
+            ],
+            "adjusted": false
+          },
+          {
+            "intent": "balance",
+            "proposed": [
+              "opening"
+            ],
+            "steps": [
+              {
+                "tool": "balance",
+                "arguments": {
+                  "subsidiary": "US",
+                  "week": 2
+                }
+              }
+            ],
+            "adjusted": true
+          }
+        ],
+        "latency_ms": 24723.67,
+        "cost_usd": 0.0
+      }
+    },
+    {
+      "question": "UK cash on January 14, 2027",
+      "expected_calls": [],
+      "expected_value": null,
+      "passed": true,
+      "response": {
+        "error": "2027-01-14 is not a Friday. Please choose a Friday closing date."
+      }
+    },
+    {
+      "question": "US cash in week 0",
+      "expected_calls": [],
+      "expected_value": null,
+      "passed": true,
+      "response": {
+        "error": "Choose a week from 1 to 13."
+      }
+    },
+    {
+      "question": "US cash week 1 on January 15",
+      "expected_calls": [],
+      "expected_value": null,
+      "passed": true,
+      "response": {
+        "error": "The dates or weeks disagree. Please choose one week."
+      }
+    },
+    {
+      "question": "Compare Germany and UK closing balances in week 4",
+      "expected_calls": [],
+      "expected_value": null,
+      "passed": true,
+      "response": {
+        "error": "Unknown subsidiary. Choose US, UK, India."
+      }
+    },
+    {
+      "question": "What if India's payroll decreases by 110%?",
+      "expected_calls": [],
+      "expected_value": null,
+      "passed": true,
+      "response": {
+        "error": "Cannot reduce an amount by more than 100%."
+      }
+    },
+    {
+      "question": "If India payroll moves earlier, what changes?",
+      "expected_calls": [],
+      "expected_value": null,
+      "passed": true,
+      "response": {
+        "error": "Which forecast week or Friday closing date should I use?"
+      }
+    },
+    {
+      "question": "Tell me what the UK has left in the bank at the end of W4",
+      "expected_calls": [
+        "balance"
+      ],
+      "expected_value": 59494.49,
+      "passed": true,
+      "response": {
+        "tool": "balance",
+        "arguments": {
+          "subsidiary": "UK",
+          "week": 4
+        },
+        "value": 59494.49,
+        "answer": "Halden UK's Friday closing cash is below buffer with positive cash but shortfall present.\nUK week 4 balance before funding is GBP 59,494.49.",
+        "facts": {
+          "metric": "balance",
+          "company": "Halden UK",
+          "timing": "before funding",
+          "Friday closing cash vs required buffer": "below",
+          "closing cash sign": "positive",
+          "buffer shortfall": "present"
+        },
+        "calls": [
+          {
+            "tool": "balance",
+            "arguments": {
+              "subsidiary": "UK",
+              "week": 4
+            }
+          }
+        ],
+        "evidence": "UK week 4 balance before funding is GBP 59,494.49.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "balance UK week 4"
+        },
+        "plan": [
+          {
+            "intent": "balance",
+            "proposed": [
+              "funded_balance"
+            ],
+            "steps": [
+              {
+                "tool": "balance",
+                "arguments": {
+                  "subsidiary": "UK",
+                  "week": 4
+                }
+              }
+            ],
+            "adjusted": true
+          }
+        ],
+        "latency_ms": 22946.18,
+        "cost_usd": 0.0
+      }
+    },
+    {
+      "question": "Which weeks does India breach after funding?",
+      "expected_calls": [
+        "breach_weeks"
+      ],
+      "expected_value": [],
+      "passed": true,
+      "response": {
+        "tool": "breach_weeks",
+        "arguments": {
+          "subsidiary": "India",
+          "after_funding": true
+        },
+        "value": [],
+        "answer": "Halden India has no cash buffer breaches after funding.\nHalden India breach weeks after funding: none.",
+        "facts": {
+          "metric": "breach weeks",
+          "company": "Halden India",
+          "Friday buffer breaches": "none",
+          "timing": "after funding"
+        },
+        "calls": [
+          {
+            "tool": "breach_weeks",
+            "arguments": {
+              "subsidiary": "India",
+              "after_funding": true
+            }
+          }
+        ],
+        "evidence": "Halden India breach weeks after funding: none.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "Which weeks does India breach after funding?"
+        },
+        "plan": [
+          {
+            "intent": "funded_breach_weeks",
+            "proposed": [
+              "funded_breach_weeks"
+            ],
+            "steps": [
+              {
+                "tool": "breach_weeks",
+                "arguments": {
+                  "subsidiary": "India",
+                  "after_funding": true
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 22985.2,
+        "cost_usd": 0.0
+      }
+    },
+    {
+      "question": "What is the US shortfall after funding in week 2?",
+      "expected_calls": [
+        "shortfall"
+      ],
+      "expected_value": 20820.38,
+      "passed": true,
+      "response": {
+        "tool": "shortfall",
+        "arguments": {
+          "subsidiary": "US",
+          "week": 2,
+          "funded": true
+        },
+        "value": 20820.38,
+        "answer": "Halden US cash forecast shows closing cash below buffer after funding, with positive sign.\nUS week 2 shortfall after funding is USD 20,820.38.",
+        "facts": {
+          "metric": "shortfall",
+          "company": "Halden US",
+          "timing": "after funding",
+          "Friday closing cash vs required buffer": "below",
+          "closing cash sign": "positive",
+          "buffer shortfall": "present"
+        },
+        "calls": [
+          {
+            "tool": "shortfall",
+            "arguments": {
+              "subsidiary": "US",
+              "week": 2,
+              "funded": true
+            }
+          }
+        ],
+        "evidence": "US week 2 shortfall after funding is USD 20,820.38.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "funded_shortfall US week 2"
+        },
+        "plan": [
+          {
+            "intent": "funded_shortfall",
+            "proposed": [
+              "funded_shortfall"
+            ],
+            "steps": [
+              {
+                "tool": "shortfall",
+                "arguments": {
+                  "subsidiary": "US",
+                  "week": 2,
+                  "funded": true
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 22480.65,
+        "cost_usd": 0.0
+      }
+    },
+    {
+      "question": "How much could the US borrow under its credit facility?",
+      "expected_calls": [
+        "credit_limit"
+      ],
+      "expected_value": 350000,
+      "passed": true,
+      "response": {
+        "tool": "credit_limit",
+        "arguments": {
+          "subsidiary": "US"
+        },
+        "value": 350000.0,
+        "answer": "Halden US has positive credit limit\nHalden US's credit limit is USD 350,000.00.",
+        "facts": {
+          "metric": "credit limit",
+          "company": "Halden US",
+          "amount": "positive"
+        },
+        "calls": [
+          {
+            "tool": "credit_limit",
+            "arguments": {
+              "subsidiary": "US"
+            }
+          }
+        ],
+        "evidence": "Halden US's credit limit is USD 350,000.00.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "How much could the US borrow under its credit facility?"
+        },
+        "plan": [
+          {
+            "intent": "credit_limit",
+            "proposed": [
+              "credit_limit"
+            ],
+            "steps": [
+              {
+                "tool": "credit_limit",
+                "arguments": {
+                  "subsidiary": "US"
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 18029.35,
+        "cost_usd": 0.0
+      }
+    }
+  ]
+}

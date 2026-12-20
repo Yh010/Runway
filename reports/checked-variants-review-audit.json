@@ -1,0 +1,253 @@
+{
+  "records": [
+    {
+      "question": "What is the closing cash AFTER the funding plan in UK week 10?",
+      "response": {
+        "tool": "balance",
+        "arguments": {
+          "subsidiary": "UK",
+          "week": 10,
+          "funded": true
+        },
+        "value": 191653.63,
+        "answer": "Halden UK's Friday closing cash is above the required buffer, indicating a positive cash position with no buffer shortfall.\nUK week 10 balance after funding is GBP 191,653.63.",
+        "facts": {
+          "metric": "balance",
+          "company": "Halden UK",
+          "timing": "after funding",
+          "Friday closing cash vs required buffer": "above",
+          "closing cash sign": "positive",
+          "buffer shortfall": "none"
+        },
+        "calls": [
+          {
+            "tool": "balance",
+            "arguments": {
+              "subsidiary": "UK",
+              "week": 10,
+              "funded": true
+            }
+          }
+        ],
+        "evidence": "UK week 10 balance after funding is GBP 191,653.63.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "funded_balance UK week 10"
+        },
+        "plan": [
+          {
+            "intent": "funded_balance",
+            "proposed": [
+              "funded_balance"
+            ],
+            "steps": [
+              {
+                "tool": "balance",
+                "arguments": {
+                  "subsidiary": "UK",
+                  "week": 10,
+                  "funded": true
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 13808.48,
+        "cost_usd": 0.0
+      },
+      "passed": true
+    },
+    {
+      "question": "What is the US annual interest rate?",
+      "response": {
+        "tool": "credit_rate",
+        "arguments": {
+          "subsidiary": "US"
+        },
+        "value": 7.98,
+        "answer": "Halden US has a positive credit rate\nHalden US's annual credit rate is 7.98%.",
+        "facts": {
+          "metric": "credit rate",
+          "company": "Halden US",
+          "amount": "positive"
+        },
+        "calls": [
+          {
+            "tool": "credit_rate",
+            "arguments": {
+              "subsidiary": "US"
+            }
+          }
+        ],
+        "evidence": "Halden US's annual credit rate is 7.98%.",
+        "verification": {
+          "status": "verified",
+          "attempts": 1,
+          "scope": "Python checks and model review"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "What is the US annual interest rate?"
+        },
+        "plan": [
+          {
+            "intent": "credit_rate",
+            "proposed": [
+              "credit_rate"
+            ],
+            "steps": [
+              {
+                "tool": "credit_rate",
+                "arguments": {
+                  "subsidiary": "US"
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 14151.68,
+        "cost_usd": 0.0
+      },
+      "passed": true
+    },
+    {
+      "question": "How much cash does the US have in week 5 before and after funding?",
+      "response": {
+        "tool": "multi",
+        "arguments": {
+          "steps": [
+            {
+              "tool": "balance",
+              "arguments": {
+                "subsidiary": "US",
+                "week": 5
+              }
+            },
+            {
+              "tool": "balance",
+              "arguments": {
+                "subsidiary": "US",
+                "week": 5,
+                "funded": true
+              }
+            }
+          ]
+        },
+        "facts": [
+          {
+            "metric": "balance",
+            "company": "Halden US",
+            "timing": "before funding",
+            "Friday closing cash vs required buffer": "above",
+            "closing cash sign": "positive",
+            "buffer shortfall": "none"
+          },
+          {
+            "metric": "balance",
+            "company": "Halden US",
+            "timing": "after funding",
+            "Friday closing cash vs required buffer": "above",
+            "closing cash sign": "positive",
+            "buffer shortfall": "none"
+          }
+        ],
+        "value": [
+          694814.6,
+          1479123.6
+        ],
+        "calls": [
+          {
+            "tool": "balance",
+            "arguments": {
+              "subsidiary": "US",
+              "week": 5
+            }
+          },
+          {
+            "tool": "balance",
+            "arguments": {
+              "subsidiary": "US",
+              "week": 5,
+              "funded": true
+            }
+          }
+        ],
+        "answer": "US week 5 balance before funding is USD 694,814.60.\nUS week 5 balance after funding is USD 1,479,123.60.",
+        "evidence": "US week 5 balance before funding is USD 694,814.60.\nUS week 5 balance after funding is USD 1,479,123.60.",
+        "verification": {
+          "status": "fallback",
+          "reason": "unsupported subject matter"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "How much cash does the US have in week 5 before and after funding?"
+        },
+        "plan": [
+          {
+            "intent": "balance",
+            "proposed": [
+              "funded_balance"
+            ],
+            "steps": [
+              {
+                "tool": "balance",
+                "arguments": {
+                  "subsidiary": "US",
+                  "week": 5
+                }
+              }
+            ],
+            "adjusted": true
+          },
+          {
+            "intent": "funded_balance",
+            "proposed": [
+              "funded_balance"
+            ],
+            "steps": [
+              {
+                "tool": "balance",
+                "arguments": {
+                  "subsidiary": "US",
+                  "week": 5,
+                  "funded": true
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 11897.74,
+        "cost_usd": 0.0
+      },
+      "passed": true
+    }
+  ],
+  "review": {
+    "source": "checked-variants.json",
+    "method": "Live explanation and Python checks on saved calls and evidence. Latency is from the original run.",
+    "passed": 3,
+    "summaries": 2
+  },
+  "audit": {
+    "source": "checked-variants-review.json",
+    "method": "Checked all saved summaries. Retried failed first attempts live. Original latency excludes replay.",
+    "retries": [],
+    "counts": {
+      "verified": 2,
+      "fallback": 1
+    },
+    "passed": 3,
+    "total": 3
+  }
+}

@@ -1,0 +1,1744 @@
+{
+  "model": "qwen3:4b",
+  "endpoint": "http://127.0.0.1:8001",
+  "records": [
+    {
+      "id": 1,
+      "source": "reported",
+      "request": {
+        "question": "Why does the US run out of cash in week 2?"
+      },
+      "http_status": 200,
+      "latency_ms": 20645.08,
+      "response": {
+        "tool": "explain_cash",
+        "arguments": {
+          "subsidiary": "US",
+          "week": 2
+        },
+        "value": 1738508.38,
+        "answer": "Halden US week 2 before funding (USD): 546,531.35 opening + 262,521.29 received \u2212 2,147,561.02 spent = -1,338,508.38. The 400,000.00 buffer leaves a shortfall of 1,738,508.38. The largest payment was Annual equipment lease prepayment of 1,982,000.00 on 2027-01-14. The USD 2,204,000.00 Customer milestone payment on 2027-01-20 arrives after this Friday's deadline.",
+        "calls": [
+          {
+            "tool": "explain_cash",
+            "arguments": {
+              "subsidiary": "US",
+              "week": 2
+            }
+          }
+        ],
+        "evidence": "Halden US week 2 before funding (USD): 546,531.35 opening + 262,521.29 received \u2212 2,147,561.02 spent = -1,338,508.38. The 400,000.00 buffer leaves a shortfall of 1,738,508.38. The largest payment was Annual equipment lease prepayment of 1,982,000.00 on 2027-01-14. The USD 2,204,000.00 Customer milestone payment on 2027-01-20 arrives after this Friday's deadline.",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "explain_cash US week 2"
+        },
+        "plan": [
+          {
+            "intent": "explain_cash",
+            "proposed": [
+              "explain_cash"
+            ],
+            "steps": [
+              {
+                "tool": "explain_cash",
+                "arguments": {
+                  "subsidiary": "US",
+                  "week": 2
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 20441.66,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 2,
+      "source": "reported",
+      "request": {
+        "question": "How did we reduce the US week 2 shortfall to $20,820?",
+        "context": {
+          "question": "explain_cash US week 2"
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 27411.05,
+      "response": {
+        "tool": "explain_funding",
+        "arguments": {
+          "subsidiary": "US",
+          "week": 2
+        },
+        "value": 20820.38,
+        "answer": "Halden US week 2 before funding (USD): 546,531.35 opening + 262,521.29 received \u2212 2,147,561.02 spent = -1,338,508.38. The 400,000.00 buffer leaves a shortfall of 1,738,508.38. The largest payment was Annual equipment lease prepayment of 1,982,000.00 on 2027-01-14. The USD 2,204,000.00 Customer milestone payment on 2027-01-20 arrives after this Friday's deadline. Through week 2, net funding was USD 1,717,688.00 (investment sales +722,111.00, borrowing +350,000.00, transfer from Halden UK +534,759.88, transfer from Halden India +111,354.23, interest -537.12). After funding, cash closed at 379,179.62 with a remaining shortfall of 20,820.38. Halden UK and Halden India had no cash left above their own buffers.",
+        "calls": [
+          {
+            "tool": "explain_funding",
+            "arguments": {
+              "subsidiary": "US",
+              "week": 2
+            }
+          }
+        ],
+        "evidence": "Halden US week 2 before funding (USD): 546,531.35 opening + 262,521.29 received \u2212 2,147,561.02 spent = -1,338,508.38. The 400,000.00 buffer leaves a shortfall of 1,738,508.38. The largest payment was Annual equipment lease prepayment of 1,982,000.00 on 2027-01-14. The USD 2,204,000.00 Customer milestone payment on 2027-01-20 arrives after this Friday's deadline. Through week 2, net funding was USD 1,717,688.00 (investment sales +722,111.00, borrowing +350,000.00, transfer from Halden UK +534,759.88, transfer from Halden India +111,354.23, interest -537.12). After funding, cash closed at 379,179.62 with a remaining shortfall of 20,820.38. Halden UK and Halden India had no cash left above their own buffers.",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "explain_funding US week 2"
+        },
+        "plan": [
+          {
+            "intent": "explain_funding",
+            "proposed": [
+              "explain_funding"
+            ],
+            "steps": [
+              {
+                "tool": "explain_funding",
+                "arguments": {
+                  "subsidiary": "US",
+                  "week": 2
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 27404.82,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 3,
+      "source": "reported",
+      "request": {
+        "question": "Explain how the funding planner works.",
+        "context": {
+          "question": "explain_funding US week 2"
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 26185.25,
+      "response": {
+        "tool": "explain_planner",
+        "arguments": {},
+        "value": null,
+        "answer": "The planner first minimizes the sum of Friday buffer shortfalls in USD across all subsidiaries, then finds the lowest cost for that minimum. It compares investment sales after haircuts and settlement delays, borrowing within credit limits with weekly interest, and transfers after fees, FX and transit delays. Senders must retain their Friday buffers.",
+        "calls": [
+          {
+            "tool": "explain_planner",
+            "arguments": {}
+          }
+        ],
+        "evidence": "The planner first minimizes the sum of Friday buffer shortfalls in USD across all subsidiaries, then finds the lowest cost for that minimum. It compares investment sales after haircuts and settlement delays, borrowing within credit limits with weekly interest, and transfers after fees, FX and transit delays. Senders must retain their Friday buffers.",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "Explain how the funding planner works."
+        },
+        "plan": [
+          {
+            "intent": "explain_planner",
+            "proposed": [
+              "explain_planner"
+            ],
+            "steps": [
+              {
+                "tool": "explain_planner",
+                "arguments": {}
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 26158.91,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 4,
+      "source": "reported",
+      "request": {
+        "question": "US closing balance AFTER funding in week 2?",
+        "context": {
+          "question": "Explain how the funding planner works."
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 23178.12,
+      "response": {
+        "tool": "balance",
+        "arguments": {
+          "subsidiary": "US",
+          "week": 2,
+          "funded": true
+        },
+        "value": 379179.62,
+        "answer": "US week 2 balance after funding is USD 379,179.62.",
+        "calls": [
+          {
+            "tool": "balance",
+            "arguments": {
+              "subsidiary": "US",
+              "week": 2,
+              "funded": true
+            }
+          }
+        ],
+        "evidence": "US week 2 balance after funding is USD 379,179.62.",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "funded_balance US week 2"
+        },
+        "plan": [
+          {
+            "intent": "funded_balance",
+            "proposed": [
+              "funded_balance"
+            ],
+            "steps": [
+              {
+                "tool": "balance",
+                "arguments": {
+                  "subsidiary": "US",
+                  "week": 2,
+                  "funded": true
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 23152.24,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 5,
+      "source": "reported",
+      "request": {
+        "question": "UK shortfall after funding in week 4?",
+        "context": {
+          "question": "funded_balance US week 2"
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 24952.02,
+      "response": {
+        "tool": "shortfall",
+        "arguments": {
+          "subsidiary": "UK",
+          "week": 4,
+          "funded": true
+        },
+        "value": 0.0,
+        "answer": "UK week 4 shortfall after funding is GBP 0.00.",
+        "calls": [
+          {
+            "tool": "shortfall",
+            "arguments": {
+              "subsidiary": "UK",
+              "week": 4,
+              "funded": true
+            }
+          }
+        ],
+        "evidence": "UK week 4 shortfall after funding is GBP 0.00.",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "funded_shortfall UK week 4"
+        },
+        "plan": [
+          {
+            "intent": "funded_shortfall",
+            "proposed": [
+              "funded_shortfall"
+            ],
+            "steps": [
+              {
+                "tool": "shortfall",
+                "arguments": {
+                  "subsidiary": "UK",
+                  "week": 4,
+                  "funded": true
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 24933.43,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 6,
+      "source": "reported",
+      "request": {
+        "question": "US opening balance in week 2?",
+        "context": {
+          "question": "funded_shortfall UK week 4"
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 21127.13,
+      "response": {
+        "tool": "opening",
+        "arguments": {
+          "subsidiary": "US",
+          "week": 2
+        },
+        "value": 546531.35,
+        "answer": "Halden US cash opening is positive before funding.\nUS week 2 opening balance before funding is USD 546,531.35.",
+        "calls": [
+          {
+            "tool": "opening",
+            "arguments": {
+              "subsidiary": "US",
+              "week": 2
+            }
+          }
+        ],
+        "evidence": "US week 2 opening balance before funding is USD 546,531.35.",
+        "verification": {
+          "status": "verified",
+          "scope": "figures only"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "opening US week 2"
+        },
+        "plan": [
+          {
+            "intent": "opening",
+            "proposed": [
+              "opening"
+            ],
+            "steps": [
+              {
+                "tool": "opening",
+                "arguments": {
+                  "subsidiary": "US",
+                  "week": 2
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 21098.0,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 7,
+      "source": "reported",
+      "request": {
+        "question": "What is India's credit limit?",
+        "context": {
+          "question": "opening US week 2"
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 34356.67,
+      "response": {
+        "tool": "credit_limit",
+        "arguments": {
+          "subsidiary": "India"
+        },
+        "value": 0.0,
+        "answer": "Halden India's credit limit is INR 0.00.",
+        "calls": [
+          {
+            "tool": "credit_limit",
+            "arguments": {
+              "subsidiary": "India"
+            }
+          }
+        ],
+        "evidence": "Halden India's credit limit is INR 0.00.",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "What is India's credit limit?"
+        },
+        "plan": [
+          {
+            "intent": "credit_limit",
+            "proposed": [
+              "credit_limit"
+            ],
+            "steps": [
+              {
+                "tool": "credit_limit",
+                "arguments": {
+                  "subsidiary": "India"
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 34349.3,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 8,
+      "source": "reported",
+      "request": {
+        "question": "What is the minimum cash buffer for the UK?",
+        "context": {
+          "question": "What is India's credit limit?"
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 24243.97,
+      "response": {
+        "tool": "buffer",
+        "arguments": {
+          "subsidiary": "UK"
+        },
+        "value": 150000.0,
+        "answer": "Halden UK must keep a minimum buffer of GBP 150,000.00 each Friday.",
+        "calls": [
+          {
+            "tool": "buffer",
+            "arguments": {
+              "subsidiary": "UK"
+            }
+          }
+        ],
+        "evidence": "Halden UK must keep a minimum buffer of GBP 150,000.00 each Friday.",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "What is the minimum cash buffer for the UK?"
+        },
+        "plan": [
+          {
+            "intent": "buffer",
+            "proposed": [
+              "buffer"
+            ],
+            "steps": [
+              {
+                "tool": "buffer",
+                "arguments": {
+                  "subsidiary": "UK"
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 24221.85,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 9,
+      "source": "reported",
+      "request": {
+        "question": "Which US investments should we sell and when?",
+        "context": {
+          "question": "What is the minimum cash buffer for the UK?"
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 32837.26,
+      "response": {
+        "tool": "sales",
+        "arguments": {
+          "subsidiary": "US"
+        },
+        "value": [
+          {
+            "action": "sell",
+            "subsidiary": "Halden US",
+            "target": "US-MMF",
+            "date": "2027-01-04",
+            "arrival_date": "2027-01-05",
+            "amount": 174000.0,
+            "currency": "USD",
+            "received": 174000.0,
+            "received_currency": "USD",
+            "cost_usd": 0.0
+          },
+          {
+            "action": "sell",
+            "subsidiary": "Halden US",
+            "target": "US-TBILL",
+            "date": "2027-01-04",
+            "arrival_date": "2027-01-06",
+            "amount": 262000.0,
+            "currency": "USD",
+            "received": 261476.0,
+            "received_currency": "USD",
+            "cost_usd": 524.0
+          },
+          {
+            "action": "sell",
+            "subsidiary": "Halden US",
+            "target": "US-CD",
+            "date": "2027-01-04",
+            "arrival_date": "2027-01-11",
+            "amount": 291000.0,
+            "currency": "USD",
+            "received": 286635.0,
+            "received_currency": "USD",
+            "cost_usd": 4365.0
+          }
+        ],
+        "answer": "Halden US: Sell US-MMF on 2027-01-04 for USD 174,000.00 (net 174,000.00 on 2027-01-05); US-TBILL on 2027-01-04 for USD 262,000.00 (net 261,476.00 on 2027-01-06); US-CD on 2027-01-04 for USD 291,000.00 (net 286,635.00 on 2027-01-11).",
+        "calls": [
+          {
+            "tool": "sales",
+            "arguments": {
+              "subsidiary": "US"
+            }
+          }
+        ],
+        "evidence": "Halden US: Sell US-MMF on 2027-01-04 for USD 174,000.00 (net 174,000.00 on 2027-01-05); US-TBILL on 2027-01-04 for USD 262,000.00 (net 261,476.00 on 2027-01-06); US-CD on 2027-01-04 for USD 291,000.00 (net 286,635.00 on 2027-01-11).",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "Which US investments should we sell and when?"
+        },
+        "plan": [
+          {
+            "intent": "sales",
+            "proposed": [
+              "sales"
+            ],
+            "steps": [
+              {
+                "tool": "sales",
+                "arguments": {
+                  "subsidiary": "US"
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 32816.46,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 10,
+      "source": "reported",
+      "request": {
+        "question": "How much did India transfer to the US in week 2?",
+        "context": {
+          "question": "Which US investments should we sell and when?"
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 20343.57,
+      "response": {
+        "tool": "transfer",
+        "arguments": {
+          "sender": "India",
+          "recipient": "US",
+          "week": 2,
+          "received": false
+        },
+        "value": 9696680.0,
+        "answer": "Halden India sent INR 9,696,680.00 to Halden US in week 2. INR 9,696,680.00 on 2027-01-13 (USD 111,354.23 arrived on 2027-01-15).",
+        "calls": [
+          {
+            "tool": "transfer",
+            "arguments": {
+              "sender": "India",
+              "recipient": "US",
+              "week": 2,
+              "received": false
+            }
+          }
+        ],
+        "evidence": "Halden India sent INR 9,696,680.00 to Halden US in week 2. INR 9,696,680.00 on 2027-01-13 (USD 111,354.23 arrived on 2027-01-15).",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "How much did India transfer to the US in week 2?"
+        },
+        "plan": [
+          {
+            "intent": "transfer",
+            "proposed": [
+              "transfer"
+            ],
+            "steps": [
+              {
+                "tool": "transfer",
+                "arguments": {
+                  "sender": "India",
+                  "recipient": "US",
+                  "week": 2,
+                  "received": false
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 20317.17,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 11,
+      "source": "reported",
+      "request": {
+        "question": "How much interest do we pay on the US credit line?",
+        "context": {
+          "question": "How much did India transfer to the US in week 2?"
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 18942.07,
+      "response": {
+        "tool": "interest",
+        "arguments": {
+          "subsidiary": "US"
+        },
+        "value": 537.12,
+        "answer": "Halden US pays USD 537.12 in credit interest over 13 weeks.",
+        "calls": [
+          {
+            "tool": "interest",
+            "arguments": {
+              "subsidiary": "US"
+            }
+          }
+        ],
+        "evidence": "Halden US pays USD 537.12 in credit interest over 13 weeks.",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "How much interest do we pay on the US credit line?"
+        },
+        "plan": [
+          {
+            "intent": "interest",
+            "proposed": [
+              "interest"
+            ],
+            "steps": [
+              {
+                "tool": "interest",
+                "arguments": {
+                  "subsidiary": "US"
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 18912.26,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 12,
+      "source": "reported",
+      "request": {
+        "question": "What if India's payroll moves two weeks earlier?",
+        "context": {
+          "question": "How much interest do we pay on the US credit line?"
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 32930.39,
+      "response": {
+        "tool": "scenario",
+        "arguments": {
+          "subsidiary": "India",
+          "week": 13,
+          "change": "payroll",
+          "business_days": -10
+        },
+        "answer": "With payroll 2 weeks earlier, India closes week 13 at INR 5,695,490.00 before funding. Changed Friday balances (INR): W2 8,858,557.00, W3 10,342,625.00, W6 3,732,540.00, W7 5,350,182.00, W11 1,822,704.00, W12 3,834,290.00.",
+        "value": 5695490.0,
+        "calls": [
+          {
+            "tool": "scenario",
+            "arguments": {
+              "subsidiary": "India",
+              "week": 13,
+              "change": "payroll",
+              "business_days": -10
+            }
+          }
+        ],
+        "evidence": "With payroll 2 weeks earlier, India closes week 13 at INR 5,695,490.00 before funding. Changed Friday balances (INR): W2 8,858,557.00, W3 10,342,625.00, W6 3,732,540.00, W7 5,350,182.00, W11 1,822,704.00, W12 3,834,290.00.",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "scenario India week 13"
+        },
+        "plan": [
+          {
+            "intent": "scenario",
+            "proposed": [
+              "scenario"
+            ],
+            "steps": [
+              {
+                "tool": "scenario",
+                "arguments": {
+                  "subsidiary": "India",
+                  "week": 13,
+                  "change": "payroll",
+                  "business_days": -10
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 32922.63,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 13,
+      "source": "reported",
+      "request": {
+        "question": "What if US payroll increases by 10% in week 1?",
+        "context": {
+          "question": "scenario India week 13"
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 35297.43,
+      "response": {
+        "tool": "scenario",
+        "arguments": {
+          "subsidiary": "US",
+          "week": 1,
+          "source_week": 1,
+          "change": "payroll",
+          "percent": 10.0
+        },
+        "answer": "With payroll +10% (week 1 payment), US closes week 1 at USD 520,508.02 before funding. Changed Friday balances (USD): W1 520,508.02, W2 -1,364,531.71, W3 709,961.90, W4 877,601.28, W5 668,791.27, W6 803,459.49, W7 609,014.38, W8 726,390.96, W9 504,056.35, W10 664,747.38, W11 470,711.10, W12 557,453.61, W13 284,548.98.",
+        "value": 520508.02,
+        "calls": [
+          {
+            "tool": "scenario",
+            "arguments": {
+              "subsidiary": "US",
+              "week": 1,
+              "source_week": 1,
+              "change": "payroll",
+              "percent": 10.0
+            }
+          }
+        ],
+        "evidence": "With payroll +10% (week 1 payment), US closes week 1 at USD 520,508.02 before funding. Changed Friday balances (USD): W1 520,508.02, W2 -1,364,531.71, W3 709,961.90, W4 877,601.28, W5 668,791.27, W6 803,459.49, W7 609,014.38, W8 726,390.96, W9 504,056.35, W10 664,747.38, W11 470,711.10, W12 557,453.61, W13 284,548.98.",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "scenario US week 1"
+        },
+        "plan": [
+          {
+            "intent": "scenario",
+            "proposed": [
+              "scenario"
+            ],
+            "steps": [
+              {
+                "tool": "scenario",
+                "arguments": {
+                  "subsidiary": "US",
+                  "week": 1,
+                  "source_week": 1,
+                  "change": "payroll",
+                  "percent": 10.0
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 35279.91,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 14,
+      "source": "reported",
+      "request": {
+        "question": "What if the equipment lease is 10% cheaper?",
+        "context": {
+          "question": "scenario US week 1"
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 48571.03,
+      "response": {
+        "tool": "scenario",
+        "arguments": {
+          "subsidiary": null,
+          "week": 13,
+          "change": "equipment lease",
+          "percent": -10.0
+        },
+        "answer": "With equipment lease -10%, re-optimized funding costs USD 5,163.07 (original USD 7,864.28). Summed Friday gaps are USD 0.00.",
+        "value": 5163.07,
+        "calls": [
+          {
+            "tool": "scenario",
+            "arguments": {
+              "subsidiary": null,
+              "week": 13,
+              "change": "equipment lease",
+              "percent": -10.0
+            }
+          },
+          {
+            "tool": "plan",
+            "arguments": {}
+          }
+        ],
+        "evidence": "With equipment lease -10%, re-optimized funding costs USD 5,163.07 (original USD 7,864.28). Summed Friday gaps are USD 0.00.",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "What if the equipment lease is 10% cheaper?"
+        },
+        "plan": [
+          {
+            "intent": "scenario",
+            "proposed": [
+              "scenario"
+            ],
+            "steps": [
+              {
+                "tool": "scenario",
+                "arguments": {
+                  "subsidiary": null,
+                  "week": 13,
+                  "change": "equipment lease",
+                  "percent": -10.0
+                }
+              },
+              {
+                "tool": "plan",
+                "arguments": {}
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 48544.3,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 15,
+      "source": "reported",
+      "request": {
+        "question": "What if every expected receipt arrives two weeks late? Does our funding plan survive?",
+        "context": {
+          "question": "What if the equipment lease is 10% cheaper?"
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 51505.88,
+      "response": {
+        "tool": "scenario",
+        "arguments": {
+          "subsidiary": null,
+          "week": 13,
+          "change": "receipts_late"
+        },
+        "answer": "No, the original plan fails with expected receipts 2 weeks later. Fixed trades leave 19 company-week breaches. Summed Friday gaps are USD 1,938,865.58. Largest gap: Halden UK in week 8, GBP 189,910.14.",
+        "value": 1938865.58,
+        "calls": [
+          {
+            "tool": "scenario",
+            "arguments": {
+              "subsidiary": null,
+              "week": 13,
+              "change": "receipts_late"
+            }
+          },
+          {
+            "tool": "replay",
+            "arguments": {}
+          }
+        ],
+        "evidence": "No, the original plan fails with expected receipts 2 weeks later. Fixed trades leave 19 company-week breaches. Summed Friday gaps are USD 1,938,865.58. Largest gap: Halden UK in week 8, GBP 189,910.14.",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "What if every expected receipt arrives two weeks late? Does our funding plan survive?"
+        },
+        "plan": [
+          {
+            "intent": "scenario",
+            "proposed": [
+              "scenario"
+            ],
+            "steps": [
+              {
+                "tool": "scenario",
+                "arguments": {
+                  "subsidiary": null,
+                  "week": 13,
+                  "change": "receipts_late"
+                }
+              },
+              {
+                "tool": "replay",
+                "arguments": {}
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 51498.04,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 16,
+      "source": "reported",
+      "request": {
+        "question": "What is the US balance in week 14?",
+        "context": {
+          "question": "What if every expected receipt arrives two weeks late? Does our funding plan survive?"
+        }
+      },
+      "http_status": 422,
+      "latency_ms": 17200.9,
+      "response": {
+        "error": "Choose a week from 1 to 13."
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 17,
+      "source": "reported",
+      "request": {
+        "question": "How much cash does Germany have in week 4?"
+      },
+      "http_status": 422,
+      "latency_ms": 8364.39,
+      "response": {
+        "error": "Specify a subsidiary. Choose US, UK, India."
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 18,
+      "source": "reported",
+      "request": {
+        "question": "What is the US cash balance on January 15, 2027?"
+      },
+      "http_status": 200,
+      "latency_ms": 19138.08,
+      "response": {
+        "tool": "balance",
+        "arguments": {
+          "subsidiary": "US",
+          "week": 2
+        },
+        "value": -1338508.38,
+        "answer": "Halden US cash balance is negative before funding\nUS week 2 balance before funding is USD -1,338,508.38.",
+        "calls": [
+          {
+            "tool": "balance",
+            "arguments": {
+              "subsidiary": "US",
+              "week": 2
+            }
+          }
+        ],
+        "evidence": "US week 2 balance before funding is USD -1,338,508.38.",
+        "verification": {
+          "status": "verified",
+          "scope": "figures only"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "balance US week 2"
+        },
+        "plan": [
+          {
+            "intent": "balance",
+            "proposed": [
+              "balance"
+            ],
+            "steps": [
+              {
+                "tool": "balance",
+                "arguments": {
+                  "subsidiary": "US",
+                  "week": 2
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 19120.16,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 19,
+      "source": "reported",
+      "request": {
+        "question": "Compare US and UK closing balances in week 4.",
+        "context": {
+          "question": "balance US week 2"
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 18385.62,
+      "response": {
+        "tool": "compare",
+        "arguments": {
+          "steps": [
+            {
+              "tool": "balance",
+              "arguments": {
+                "subsidiary": "US",
+                "week": 4
+              }
+            },
+            {
+              "tool": "balance",
+              "arguments": {
+                "subsidiary": "UK",
+                "week": 4
+              }
+            }
+          ]
+        },
+        "value": [
+          903624.61,
+          59494.49
+        ],
+        "calls": [
+          {
+            "tool": "balance",
+            "arguments": {
+              "subsidiary": "US",
+              "week": 4
+            }
+          },
+          {
+            "tool": "balance",
+            "arguments": {
+              "subsidiary": "UK",
+              "week": 4
+            }
+          }
+        ],
+        "answer": "US week 4 balance before funding is USD 903,624.61.\nUK week 4 balance before funding is GBP 59,494.49.",
+        "evidence": "US week 4 balance before funding is USD 903,624.61.\nUK week 4 balance before funding is GBP 59,494.49.",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "Compare US and UK closing balances in week 4."
+        },
+        "plan": [
+          {
+            "intent": "balance",
+            "proposed": [
+              "balance"
+            ],
+            "steps": [
+              {
+                "tool": "balance",
+                "arguments": {
+                  "subsidiary": "US",
+                  "week": 4
+                }
+              },
+              {
+                "tool": "balance",
+                "arguments": {
+                  "subsidiary": "UK",
+                  "week": 4
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 18365.66,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 20,
+      "source": "reported",
+      "request": {
+        "question": "List every week India falls below its buffer.",
+        "context": {
+          "question": "Compare US and UK closing balances in week 4."
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 22643.17,
+      "response": {
+        "tool": "breach_weeks",
+        "arguments": {
+          "subsidiary": "India",
+          "after_funding": false
+        },
+        "value": [
+          4,
+          8,
+          9,
+          10,
+          13
+        ],
+        "answer": "Halden India breach weeks before funding: 4, 8, 9, 10, 13.",
+        "calls": [
+          {
+            "tool": "breach_weeks",
+            "arguments": {
+              "subsidiary": "India",
+              "after_funding": false
+            }
+          }
+        ],
+        "evidence": "Halden India breach weeks before funding: 4, 8, 9, 10, 13.",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "List every week India falls below its buffer."
+        },
+        "plan": [
+          {
+            "intent": "breach_weeks",
+            "proposed": [
+              "breach_weeks"
+            ],
+            "steps": [
+              {
+                "tool": "breach_weeks",
+                "arguments": {
+                  "subsidiary": "India",
+                  "after_funding": false
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 22623.39,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 21,
+      "source": "reported",
+      "request": {
+        "question": "Show total funding cost broken down by interest, fees and haircuts.",
+        "context": {
+          "question": "List every week India falls below its buffer."
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 25421.41,
+      "response": {
+        "tool": "cost_breakdown",
+        "arguments": {},
+        "value": {
+          "interest": 854.58,
+          "fees": 1667.68,
+          "haircuts": 5342.01
+        },
+        "answer": "Group funding cost for 13 weeks is USD 7,864.28: interest 854.58, fees 1,667.68, haircuts 5,342.01.",
+        "calls": [
+          {
+            "tool": "cost_breakdown",
+            "arguments": {}
+          }
+        ],
+        "evidence": "Group funding cost for 13 weeks is USD 7,864.28: interest 854.58, fees 1,667.68, haircuts 5,342.01.",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "Show total funding cost broken down by interest, fees and haircuts."
+        },
+        "plan": [
+          {
+            "intent": "cost_breakdown",
+            "proposed": [
+              "cost_breakdown"
+            ],
+            "steps": [
+              {
+                "tool": "cost_breakdown",
+                "arguments": {}
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 25414.52,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 22,
+      "source": "reported",
+      "request": {
+        "question": "What is the US closing cash balance in week 2?",
+        "context": {
+          "question": "Show total funding cost broken down by interest, fees and haircuts."
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 24096.22,
+      "response": {
+        "tool": "balance",
+        "arguments": {
+          "subsidiary": "US",
+          "week": 2
+        },
+        "value": -1338508.38,
+        "answer": "Halden US cash balance is negative before funding.\nUS week 2 balance before funding is USD -1,338,508.38.",
+        "calls": [
+          {
+            "tool": "balance",
+            "arguments": {
+              "subsidiary": "US",
+              "week": 2
+            }
+          }
+        ],
+        "evidence": "US week 2 balance before funding is USD -1,338,508.38.",
+        "verification": {
+          "status": "verified",
+          "scope": "figures only"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "balance US week 2"
+        },
+        "plan": [
+          {
+            "intent": "balance",
+            "proposed": [
+              "balance"
+            ],
+            "steps": [
+              {
+                "tool": "balance",
+                "arguments": {
+                  "subsidiary": "US",
+                  "week": 2
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 24067.44,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 23,
+      "source": "reported",
+      "request": {
+        "question": "And the UK?",
+        "context": {
+          "question": "balance US week 2"
+        }
+      },
+      "http_status": 422,
+      "latency_ms": 6318.61,
+      "response": {
+        "error": "This operation is group-wide. Please clarify the scope."
+      },
+      "passed": false,
+      "unmet_checks": [
+        "(?<!\\d)274571\\.85(?!\\d)",
+        "uk",
+        "successful response"
+      ]
+    },
+    {
+      "id": 24,
+      "source": "reported",
+      "request": {
+        "question": "Hello, what can you do?"
+      },
+      "http_status": 200,
+      "latency_ms": 7595.6,
+      "response": {
+        "tool": "help",
+        "arguments": {},
+        "value": null,
+        "answer": "I can compare US, UK, India cash balances before or after funding, explain shortfalls and transfers, and test what-if scenarios. Try 'Why does US cash drop in week 2?' or 'What if India payroll moves two weeks earlier?'",
+        "calls": [
+          {
+            "tool": "help",
+            "arguments": {}
+          }
+        ],
+        "evidence": "I can compare US, UK, India cash balances before or after funding, explain shortfalls and transfers, and test what-if scenarios. Try 'Why does US cash drop in week 2?' or 'What if India payroll moves two weeks earlier?'",
+        "verification": {
+          "status": "help"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "Hello, what can you do?"
+        },
+        "plan": [
+          {
+            "intent": "help",
+            "proposed": [
+              "help"
+            ],
+            "steps": [
+              {
+                "tool": "help",
+                "arguments": {}
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 7572.94,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 25,
+      "source": "reported",
+      "request": {
+        "question": "What is the weather today?",
+        "context": {
+          "question": "Hello, what can you do?"
+        }
+      },
+      "http_status": 422,
+      "latency_ms": 6603.91,
+      "response": {
+        "error": "I only cover cash forecasts and funding for US, UK, India. Please specify a supported request."
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 26,
+      "source": "replacement",
+      "request": {
+        "question": "How much does the plan cost in total?"
+      },
+      "http_status": 200,
+      "latency_ms": 17771.15,
+      "response": {
+        "tool": "plan_cost",
+        "arguments": {},
+        "value": 7864.28,
+        "answer": "Funding cost over 13 weeks is USD 7,864.28.",
+        "calls": [
+          {
+            "tool": "plan_cost",
+            "arguments": {}
+          }
+        ],
+        "evidence": "Funding cost over 13 weeks is USD 7,864.28.",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "How much does the plan cost in total?"
+        },
+        "plan": [
+          {
+            "intent": "plan_cost",
+            "proposed": [
+              "plan_cost"
+            ],
+            "steps": [
+              {
+                "tool": "plan_cost",
+                "arguments": {}
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 17736.82,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 27,
+      "source": "replacement",
+      "request": {
+        "question": "Which subsidiary is closest to breaching in week 6?",
+        "context": {
+          "question": "How much does the plan cost in total?"
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 20543.56,
+      "response": {
+        "tool": "closest",
+        "arguments": {
+          "week": 6
+        },
+        "value": "UK",
+        "answer": "Halden UK is closest in week 6, 16.86% below its buffer before funding.",
+        "calls": [
+          {
+            "tool": "closest",
+            "arguments": {
+              "week": 6
+            }
+          }
+        ],
+        "evidence": "Halden UK is closest in week 6, 16.86% below its buffer before funding.",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "Which subsidiary is closest to breaching in week 6?"
+        },
+        "plan": [
+          {
+            "intent": "closest",
+            "proposed": [
+              "closest"
+            ],
+            "steps": [
+              {
+                "tool": "closest",
+                "arguments": {
+                  "week": 6
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 20525.37,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 28,
+      "source": "replacement",
+      "request": {
+        "question": "When does India first breach its buffer?",
+        "context": {
+          "question": "Which subsidiary is closest to breaching in week 6?"
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 28484.33,
+      "response": {
+        "tool": "first_breach",
+        "arguments": {
+          "subsidiary": "India"
+        },
+        "value": 4,
+        "answer": "Halden India first breaches in week 4 (2027-01-29), short by INR 377,585.00 before funding.",
+        "calls": [
+          {
+            "tool": "first_breach",
+            "arguments": {
+              "subsidiary": "India"
+            }
+          }
+        ],
+        "evidence": "Halden India first breaches in week 4 (2027-01-29), short by INR 377,585.00 before funding.",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "When does India first breach its buffer?"
+        },
+        "plan": [
+          {
+            "intent": "first_breach",
+            "proposed": [
+              "first_breach"
+            ],
+            "steps": [
+              {
+                "tool": "first_breach",
+                "arguments": {
+                  "subsidiary": "India"
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 28467.34,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 29,
+      "source": "replacement",
+      "request": {
+        "question": "What is the US shortfall before funding in week 2?",
+        "context": {
+          "question": "When does India first breach its buffer?"
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 42446.59,
+      "response": {
+        "tool": "shortfall",
+        "arguments": {
+          "subsidiary": "US",
+          "week": 2
+        },
+        "value": 1738508.38,
+        "answer": "Halden US cash shortfall is positive before funding\nUS week 2 shortfall before funding is USD 1,738,508.38.",
+        "calls": [
+          {
+            "tool": "shortfall",
+            "arguments": {
+              "subsidiary": "US",
+              "week": 2
+            }
+          }
+        ],
+        "evidence": "US week 2 shortfall before funding is USD 1,738,508.38.",
+        "verification": {
+          "status": "verified",
+          "scope": "figures only"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "shortfall US week 2"
+        },
+        "plan": [
+          {
+            "intent": "shortfall",
+            "proposed": [
+              "shortfall"
+            ],
+            "steps": [
+              {
+                "tool": "shortfall",
+                "arguments": {
+                  "subsidiary": "US",
+                  "week": 2
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 42418.79,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    },
+    {
+      "id": 30,
+      "source": "replacement",
+      "request": {
+        "question": "What is the UK closing balance before funding in week 4?",
+        "context": {
+          "question": "shortfall US week 2"
+        }
+      },
+      "http_status": 200,
+      "latency_ms": 29894.01,
+      "response": {
+        "tool": "balance",
+        "arguments": {
+          "subsidiary": "UK",
+          "week": 4
+        },
+        "value": 59494.49,
+        "answer": "UK week 4 balance before funding is GBP 59,494.49.",
+        "calls": [
+          {
+            "tool": "balance",
+            "arguments": {
+              "subsidiary": "UK",
+              "week": 4
+            }
+          }
+        ],
+        "evidence": "UK week 4 balance before funding is GBP 59,494.49.",
+        "verification": {
+          "status": "fallback"
+        },
+        "model": "qwen3:4b",
+        "detail_model": "qwen2.5-coder:3b",
+        "context": {
+          "question": "balance UK week 4"
+        },
+        "plan": [
+          {
+            "intent": "balance",
+            "proposed": [
+              "balance"
+            ],
+            "steps": [
+              {
+                "tool": "balance",
+                "arguments": {
+                  "subsidiary": "UK",
+                  "week": 4
+                }
+              }
+            ],
+            "adjusted": false
+          }
+        ],
+        "latency_ms": 29866.06,
+        "cost_usd": 0.0
+      },
+      "passed": true,
+      "unmet_checks": []
+    }
+  ],
+  "summary": {
+    "passed": 29,
+    "total": 30,
+    "reported_passed": 24,
+    "reported_total": 25,
+    "replacement_passed": 5,
+    "replacement_total": 5,
+    "mean_latency_ms": 24581.15
+  },
+  "review": {
+    "source": "agent-final.json",
+    "method": "Live explanation and Python checks on saved calls and evidence. Latency is from the original run.",
+    "passed": 29,
+    "summaries": 4
+  }
+}

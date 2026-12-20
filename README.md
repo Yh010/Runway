@@ -1,10 +1,10 @@
 # Runway · Halden Group
 
-**Halden US first falls short on 15 January 2027 (week 2).** The equipment lease falls due before a customer receipt. Even selling every investment, drawing both available credit lines and transferring spare UK and India cash, the US closes at $379,179.62 against a $400,000 minimum. The [unavoidable gap](tests/test_planner.py) is **$20,820.38**, down from $1,738,508.38. No other Friday breaches remain.
+**Week 2, 15 January 2027.** The $7,864.28 plan cuts the US shortfall from $1,738,508.38 to [an unavoidable $20,820.38](tests/test_planner.py). All other Friday balances meet their buffers.
 
 ## Run locally
 
-Use Python 3.12, Node 22.12+ and a running Ollama service. From the repo root, run these five commands and open [the dashboard](http://127.0.0.1:8000). [Settings](.env.example) are optional.
+With Python 3.12, Node 22.12+ and Ollama running, run these commands from the repo root. Open [the dashboard](http://127.0.0.1:8000). [Settings](.env.example) are optional.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -14,21 +14,38 @@ python models.py
 python server.py
 ```
 
-## Forecast and funding
+## 1. How is weekly cash calculated?
 
-**Friday cash** = opening cash + receipts − payments + settled sales net of haircuts + draws − repayments − interest + arrived transfers × dispatch FX × (1 − fee rate) − transfers sent.
+Each subsidiary carries Friday cash forward in local currency. Week 1 uses the supplied opening balance.
 
-Each subsidiary starts with its own currency balance and carries Friday cash forward. The [optimizer](ARCHITECTURE.md) minimizes summed Friday gaps in USD, then minimizes cost at that gap. The plan costs **$7,864.28**. It allows fractional sales, uses dispatch-date FX, counts business days and charges annual rate ÷ 52 on Friday debt. Senders must retain their buffers. Debt may remain after week 13.
+**Friday cash** = opening cash + receipts − payments + settled sales net of haircuts + credit draws − repayments − interest + transfers received after FX and fees − transfers sent.
 
-**Data judgment.** Both UK payroll entries on 29 January are £128,987.32. Their labels differ, so I kept both pending confirmation.
+**Shortfall** = max(0, buffer − Friday cash). The [optimizer](ARCHITECTURE.md) minimizes total Friday shortfalls in USD, then cost.
 
-**Stress.** Expected receipts arrive on schedule in the baseline. With every expected receipt two weeks late, fixed trades fail. Breaches rise from 1 to 19 company-weeks and summed gaps reach $1,938,865.58. The worst is UK week 8 (£189,910.14).
+## 2. Would the plan survive a two-week delay?
 
-**Sensitivity.** Across 554 single-input ±10% trials, the US equipment lease moved cost most. A 10% reduction removes all breaches and saves $2,701.21. A 10% increase leaves cost unchanged but raises the gap to $219,020.38. Reproduce both analyses with `python analysis.py`.
+**No.** With all 36 expected receipts on time, one US breach remains. Delaying them 14 days with trades fixed raises breaches to **19 company-weeks** and summed gaps from **$20,820.38 to $1,938,865.58**. The worst is UK week 8 (£189,910.14).
+
+## 3. Which input changes funding cost most?
+
+The **US equipment lease** had the largest effect across 554 trials, each reoptimized after one ±10% change.
+
+| Lease payment | Funding cost | Remaining shortfall |
+|---|---:|---:|
+| $1,783,800 (−10%) | $5,163.07 | $0.00 |
+| $1,982,000 (baseline) | $7,864.28 | $20,820.38 |
+| $2,180,200 (+10%) | $7,864.28 | $219,020.38 |
+
+A 10% cut saves **$2,701.21**. An increase widens the gap because week 2 funding is exhausted.
+
+## 4. What was ambiguous, and what did I assume?
+
+- **UK payroll.** Two 29 January entries of £128,987.32 may be duplicates. I kept both pending confirmation.
+- **Funding.** I assumed partial sales, business-day delays, dispatch-date FX and Friday-only buffer checks. Interest = Friday debt × annual rate ÷ 52. Debt can carry past week 13.
 
 ## Verification
 
-`python evaluate.py` compares both models. On [17 independent questions](evaluation.json), Qwen3 4B scored 17/17 for both values and exact calls (10.48 s mean). Qwen2.5 Coder 3B scored 13/17 (9.63 s), missing all four what-ifs. Both use Coder for parameter selection and cost $0 in local API fees.
+`python analysis.py` reproduces both analyses. `python evaluate.py` compares [17 cases](evaluation.json). Qwen3 4B scored 17/17 (10.48 s mean) and Qwen2.5 Coder 3B scored 13/17 (9.63 s). Both used Coder for parameters at $0 API cost.
 
 [Selected AI interactions](ai-logs/selected-interactions.md) · [Full prompt history](ai-logs/full-prompt-history.md) · [Code guide](ARCHITECTURE.md) · [Explanation audit](reports/explanation-quality.md)
 

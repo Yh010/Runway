@@ -30,6 +30,6 @@ Each subsidiary starts with its own currency balance and carries Friday cash for
 
 `python evaluate.py` compares both models. On [17 independent questions](evaluation.json), Qwen3 4B scored 17/17 for both values and exact calls (10.48 s mean). Qwen2.5 Coder 3B scored 13/17 (9.63 s), missing all four what-ifs. Both use Coder for parameter selection and cost $0 in local API fees.
 
-[AI prompt history](ai-logs/prompts.md) · [Code guide](ARCHITECTURE.md) · [Explanation audit](reports/explanation-quality.md)
+[Selected AI interactions](ai-logs/selected-interactions.md) · [Full prompt history](ai-logs/full-prompt-history.md) · [Code guide](ARCHITECTURE.md) · [Explanation audit](reports/explanation-quality.md)
 
 With another week, I’d reconcile payroll, enforce daily liquidity and test unseen questions.

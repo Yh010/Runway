@@ -1,7 +1,7 @@
 import unittest
 from datetime import date, timedelta
 from decimal import Decimal
-from forecast import forecast, parse_date, read_csv
+from runway.forecast import forecast, parse_date, read_csv
 
 
 class ForecastTests(unittest.TestCase):

@@ -12,3 +12,21 @@ Take-home B Cash runway planner.pdf
 US-cash-flow.excalidraw
 Runway.png
 US-cash-flow.png
+
+# Local editor preferences and working sketches
+.vscode/
+US-week-2.png
+US-week-2.excalidraw
+
+# Keep the reviewed benchmark results, omit intermediate experiments.
+reports/*.json
+!reports/checked-*-review-audit.json
+!reports/checked-challenge.json
+!reports/checked-reference.json
+!reports/checked-coder.json
+!reports/checked-edges.json
+!reports/checked-variants.json
+!reports/checked-phase.json
+!reports/agent-final-review.json
+reports/agent-evaluation.md
+reports/README.md

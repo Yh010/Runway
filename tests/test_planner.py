@@ -2,8 +2,8 @@ import json
 import unittest
 from datetime import date, timedelta
 
-from forecast import baseline, forecast, read_csv, parse_date
-from planner import plan, replay
+from runway.forecast import baseline, forecast, read_csv, parse_date
+from runway.funding import plan, replay
 
 
 class FundingTests(unittest.TestCase):
